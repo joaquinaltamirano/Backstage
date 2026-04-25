@@ -8,20 +8,20 @@ public class UIManager : MonoBehaviour
     public GameObject suite;
     public GameObject simulation;
     public GameObject performance;
+    public GameObject settings;
+    public GameObject gallery;
 
     public PerformanceController performanceController;
 
     void Awake()
     {
         Instance = this;
-        // Forzamos el ocultado de todo ni bien nace el objeto
-        HideAll();
     }
 
     void Start()
     {
-        // Una vez que todo el juego cargó, mostramos el menú principal
-        ShowMainMenu();
+        HideAll();
+        ShowMainMenu(); 
     }
 
     public void ShowMainMenu()

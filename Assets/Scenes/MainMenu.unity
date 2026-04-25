@@ -229,6 +229,14 @@ MonoBehaviour:
   actualXPText: {fileID: 468462785}
   xpLeftText: {fileID: 535176509}
   xpBar: {fileID: 1619994885}
+  badgeImage: {fileID: 1505795723}
+  titleText: {fileID: 1650976549}
+  badgeSprites:
+  - {fileID: 6258200454185170781, guid: 3a225e3da8210fd4b8a8f7235cb88c74, type: 3}
+  - {fileID: -5656868927070744920, guid: 703b46f9f45ce9f408d684094c6d2e88, type: 3}
+  - {fileID: 7361800253784443764, guid: e00a39f8ceef1a446a36acd7dbdae3e0, type: 3}
+  - {fileID: -8200622237563906960, guid: a54189168cfc1e5468c3c5261c10db6c, type: 3}
+  - {fileID: 21300000, guid: 61b4ff1be2de891408a144d75f2cc9c3, type: 3}
   suiteController: {fileID: 1685026159}
 --- !u!4 &32589702
 Transform:
@@ -530,6 +538,8 @@ MonoBehaviour:
   suite: {fileID: 754188824}
   simulation: {fileID: 1635409471}
   performance: {fileID: 1997379992}
+  settings: {fileID: 0}
+  gallery: {fileID: 0}
   performanceController: {fileID: 32589701}
 --- !u!4 &130538739
 Transform:
@@ -773,6 +783,7 @@ MonoBehaviour:
   player:
     level: 1
     currentXP: 0
+    maxXP: 100
     money: 100
   lastResult:
     xpEarned: 0
@@ -7483,6 +7494,15 @@ MonoBehaviour:
   actualXPText: {fileID: 941102246}
   xpLeftText: {fileID: 1356897847}
   xpBar: {fileID: 1353865341}
+  badgeImage: {fileID: 2126549583}
+  badgeSprites:
+  - {fileID: 6258200454185170781, guid: 3a225e3da8210fd4b8a8f7235cb88c74, type: 3}
+  - {fileID: -5656868927070744920, guid: 703b46f9f45ce9f408d684094c6d2e88, type: 3}
+  - {fileID: 7361800253784443764, guid: e00a39f8ceef1a446a36acd7dbdae3e0, type: 3}
+  - {fileID: -8200622237563906960, guid: a54189168cfc1e5468c3c5261c10db6c, type: 3}
+  - {fileID: 21300000, guid: 61b4ff1be2de891408a144d75f2cc9c3, type: 3}
+  levelText: {fileID: 0}
+  titleText: {fileID: 1497276241}
 --- !u!1 &1692366041
 GameObject:
   m_ObjectHideFlags: 0

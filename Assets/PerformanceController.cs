@@ -9,8 +9,20 @@ public class PerformanceController : MonoBehaviour
     public TextMeshProUGUI actualXPText;
     public TextMeshProUGUI xpLeftText;
     public UnityEngine.UI.Image xpBar;
+    public UnityEngine.UI.Image badgeImage;
+    public TMPro.TextMeshProUGUI titleText;
+    public Sprite[] badgeSprites;
 
     int maxXP = 100;
+
+    string[] titles = new string[]
+{
+    "Just a Roadie",
+    "Rookie Roadie",
+    "Stage Hand",
+    "Crew Member",
+    "Show Runner"
+};
 
     public SuiteController suiteController;
 
@@ -24,18 +36,35 @@ public class PerformanceController : MonoBehaviour
         moneyResultText.text = "+" + result.moneyEarned;
         chaosText.text = result.chaos + "%";
 
-        // estado actual (ANTES de aplicar)
-        int currentXP = player.currentXP;
-        int newXP = currentXP + result.xpEarned;
+        // SIMULACIÓN
+        int tempXP = player.currentXP + result.xpEarned;
+        int tempLevel = player.level;
 
-        // clamp para evitar pasar de 100 por ahora
-        if (newXP > maxXP) newXP = maxXP;
+        while (tempXP >= maxXP)
+        {
+            tempXP -= maxXP;
+            tempLevel++;
+        }
 
-        actualXPText.text = newXP.ToString();
+        // actualizar XP UI
+        actualXPText.text = tempXP.ToString();
         xpLeftText.text = "/" + maxXP;
+        xpBar.fillAmount = (float)tempXP / maxXP;
 
-        float progress = (float)newXP / maxXP;
-        xpBar.fillAmount = progress;
+        // actualizar badge + título
+        int index = tempLevel - 1;
+
+        if (index >= badgeSprites.Length)
+            index = badgeSprites.Length - 1;
+
+        badgeImage.sprite = badgeSprites[index];
+        titleText.text = titles[index];
+
+        // opcional: aviso de level up
+        if (tempLevel > player.level)
+        {
+            Debug.Log("LEVEL UP EN PERFORMANCE!");
+        }
     }
 
     public void Continue()

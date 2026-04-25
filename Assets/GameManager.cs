@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
@@ -26,5 +26,18 @@ public class GameManager : MonoBehaviour
     {
         player.currentXP += lastResult.xpEarned;
         player.money += lastResult.moneyEarned;
+
+        CheckLevelUp();
+    }
+
+    void CheckLevelUp()
+    {
+        while (player.currentXP >= player.maxXP)
+        {
+            player.currentXP -= player.maxXP;
+            player.level++;
+
+            Debug.Log("LEVEL UP → " + player.level);
+        }
     }
 }
