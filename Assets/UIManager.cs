@@ -14,6 +14,20 @@ public class UIManager : MonoBehaviour
     void Awake()
     {
         Instance = this;
+        // Forzamos el ocultado de todo ni bien nace el objeto
+        HideAll();
+    }
+
+    void Start()
+    {
+        // Una vez que todo el juego cargó, mostramos el menú principal
+        ShowMainMenu();
+    }
+
+    public void ShowMainMenu()
+    {
+        HideAll();
+        mainMenu.SetActive(true);
     }
 
     void HideAll()
