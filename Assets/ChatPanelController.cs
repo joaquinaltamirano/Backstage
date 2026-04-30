@@ -95,17 +95,25 @@ public class ChatPanelController : MonoBehaviour
     {
         CreateEnemyMessage("Necesito que cubras el evento de esta noche.");
 
-        CreateOption("Voy con todo", () =>
+        CreateOption("Si, jefecito!", () =>
         {
-            CreateEnemyMessage("Esa es la actitud.");
+            CreateEnemyMessage("Esa es la actitud!");
             ShowEventOptions();
+            CreateEnemyMessage("Va a haber pizza despues del evento");
         });
 
         CreateOption("No estoy seguro...", () =>
         {
-            CreateEnemyMessage("Confío en vos igual.");
+            CreateEnemyMessage("¿Seguro? Ja! Aca estan los eventos:");
             ShowEventOptions();
             CreateEnemyMessage("Tengan cuidado con lo que hacen");
+        });
+
+        CreateOption("Okey", () =>
+        {
+            CreateEnemyMessage("Elijan evento muchachos");
+            ShowEventOptions();
+            CreateEnemyMessage("Me voy a dormir una siesta. Despues hablamos");
         });
     }
 
