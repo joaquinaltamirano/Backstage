@@ -6,6 +6,8 @@ public class GameManager : MonoBehaviour
 
     public PlayerData player;
     public GameplayResult lastResult;
+    public string currentEventName;
+    public string currentEventType;
 
     void Awake()
     {
@@ -39,5 +41,11 @@ public class GameManager : MonoBehaviour
 
             Debug.Log("LEVEL UP → " + player.level);
         }
+    }
+
+    public void SetEvent(string eventName, string eventType)
+    {
+        currentEventName = eventName;
+        currentEventType = eventType;
     }
 }
