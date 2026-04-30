@@ -149,7 +149,7 @@ GameObject:
   - component: {fileID: 7658637862695961712}
   - component: {fileID: 8482822799057306967}
   m_Layer: 0
-  m_Name: Options_Panel
+  m_Name: Options_Vertical
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

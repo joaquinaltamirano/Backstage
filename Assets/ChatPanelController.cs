@@ -25,7 +25,8 @@ public class ChatPanelController : MonoBehaviour
     [Header("Prefabs")]
     public GameObject messageEnemyPrefab;
     public GameObject messagePlayerPrefab;
-    public GameObject optionPrefab;
+    public GameObject optionVerticalPrefab;
+    public GameObject optionHorizontalPrefab;
 
     [Header("References")]
     public Transform container; // Content del ScrollView
@@ -104,9 +105,30 @@ public class ChatPanelController : MonoBehaviour
     {
         ClearOptions();
 
-        CreateOption("Show de Rock", () => StartEvent("Show de Rock", "Rock"));
-        CreateOption("Festival Indie", () => StartEvent("Festival Indie", "Indie"));
-        CreateOption("Evento Electrónico", () => StartEvent("Electrónico", "Electronic"));
+        string[] options = new string[]
+        {
+        "Show de Rock",
+        "Festival Indie",
+        "Evento Electrónico"
+        };
+
+        CreateHorizontalOptions(options, (index) =>
+        {
+            switch (index)
+            {
+                case 0:
+                    StartEvent("Show de Rock", "Rock");
+                    break;
+
+                case 1:
+                    StartEvent("Festival Indie", "Indie");
+                    break;
+
+                case 2:
+                    StartEvent("Evento Electrónico", "Electronic");
+                    break;
+            }
+        });
     }
 
     void StartEvent(string name, string type)
@@ -141,7 +163,7 @@ public class ChatPanelController : MonoBehaviour
 
     void CreateOption(string text, System.Action onClick)
     {
-        var go = Instantiate(optionPrefab, container);
+        var go = Instantiate(optionVerticalPrefab, container);
 
         var tmp = go.GetComponentInChildren<TextMeshProUGUI>();
         tmp.text = text;
@@ -156,6 +178,30 @@ public class ChatPanelController : MonoBehaviour
         });
 
         ScrollToBottom();
+    }
+
+    void CreateHorizontalOptions(string[] texts, System.Action<int> onClick)
+    {
+        var go = Instantiate(optionHorizontalPrefab, container);
+
+        var buttons = go.GetComponentsInChildren<Button>();
+
+        for (int i = 0; i < buttons.Length; i++)
+        {
+            if (i >= texts.Length)
+            {
+                buttons[i].gameObject.SetActive(false);
+                continue;
+            }
+
+            int index = i;
+
+            var tmp = buttons[i].GetComponentInChildren<TextMeshProUGUI>();
+            tmp.text = texts[i];
+
+            buttons[i].onClick.RemoveAllListeners();
+            buttons[i].onClick.AddListener(() => onClick(index));
+        }
     }
 
     // =========================
