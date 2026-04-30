@@ -21,6 +21,8 @@ public class ChatPanelController : MonoBehaviour
     public Sprite pinIcon;
     public Sprite notifIcon;
     public Sprite trashIcon;
+    public Sprite bossAvatar;
+    public Sprite playerAvatar;
 
     [Header("Prefabs")]
     public GameObject messageEnemyPrefab;
@@ -35,6 +37,11 @@ public class ChatPanelController : MonoBehaviour
     int jornada = 1;
 
     void Start()
+    {
+        SetState(ChatState.OUT);
+    }
+
+    void OnEnable()
     {
         SetState(ChatState.OUT);
     }
@@ -71,10 +78,10 @@ public class ChatPanelController : MonoBehaviour
         avatarButton.onClick.AddListener(() => SetState(ChatState.OUT));
 
         nameText.text = "Last Minute Productions";
-        subtitleText.text = "Jornada " + jornada;
+        subtitleText.text = "Jornada " + GameManager.Instance.jornada;
 
-     //   icon1Image.sprite = pinIcon;
-      //  icon2Image.sprite = trashIcon;
+        //   icon1Image.sprite = pinIcon;
+        //  icon2Image.sprite = trashIcon;
 
         ClearContainer();
         StartConversation();
@@ -98,6 +105,7 @@ public class ChatPanelController : MonoBehaviour
         {
             CreateEnemyMessage("Confío en vos igual.");
             ShowEventOptions();
+            CreateEnemyMessage("Tengan cuidado con lo que hacen");
         });
     }
 
@@ -107,26 +115,34 @@ public class ChatPanelController : MonoBehaviour
 
         string[] options = new string[]
         {
-        "Show de Rock",
-        "Festival Indie",
-        "Evento Electrónico"
+        "SHOW DE ROCK",
+        "STAND UP",
+        "PELEA DE BOXEO"
         };
 
         CreateHorizontalOptions(options, (index) =>
         {
+            string eventName = "";
+            string eventType = "";
+
             switch (index)
             {
                 case 0:
-                    StartEvent("Show de Rock", "Rock");
+                    eventName = "SHOW DE ROCK";
+                    eventType = "Rock";
                     break;
-
                 case 1:
-                    StartEvent("Festival Indie", "Indie");
+                    eventName = "STAND UP";
+                    eventType = "Indie";
                     break;
-
                 case 2:
-                    StartEvent("Evento Electrónico", "Electronic");
+                    eventName = "PELEA DE BOXEO";
+                    eventType = "Electronic";
                     break;
+            }
+            if (eventName != "")
+            {
+                StartEvent(eventName, eventType);
             }
         });
     }
@@ -147,6 +163,8 @@ public class ChatPanelController : MonoBehaviour
 
         var tmp = go.GetComponentInChildren<TextMeshProUGUI>();
         tmp.text = text;
+        var avatar = go.transform.Find("Avatar/Picture").GetComponent<Image>();
+        avatar.sprite = bossAvatar;
 
         ScrollToBottom();
     }
@@ -157,6 +175,9 @@ public class ChatPanelController : MonoBehaviour
 
         var tmp = go.GetComponentInChildren<TextMeshProUGUI>();
         tmp.text = text;
+
+        var avatar = go.transform.Find("Avatar/Picture").GetComponent<Image>();
+        avatar.sprite = playerAvatar;
 
         ScrollToBottom();
     }

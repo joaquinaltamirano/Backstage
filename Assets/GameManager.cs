@@ -4,6 +4,7 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
+    public int jornada = 1;
     public PlayerData player;
     public GameplayResult lastResult;
     public string currentEventName;
