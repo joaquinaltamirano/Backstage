@@ -19,11 +19,21 @@ public class ChatPanelController : MonoBehaviour
     public Sprite playerAvatar;
     public Sprite companyLogo;
     public Sprite backIcon;
+    public Sprite pinIcon;
     public Sprite trashIcon;
     public Sprite notifIcon;
+    public Sprite optionsIcon;
 
     [Header("Chat Avatars")]
     public Sprite[] chatAvatars;
+
+    [Header("Header UI (FIJO)")]
+    public Image headerAvatar;
+    public TextMeshProUGUI headerTitle;
+    public TextMeshProUGUI headerSubtitle;
+    public Button headerButton;
+    public Image headerIcon1;
+    public Image headerIcon2;
 
     [Header("References")]
     public Transform container;
@@ -42,122 +52,134 @@ public class ChatPanelController : MonoBehaviour
         ClearContainer();
 
         if (state == ChatState.OUT)
+        {
+            SetupHeader("Last Minute Productions", true, true);
             LoadChatList();
+        }
         else
+        {
             LoadConversation();
+        }
     }
 
     // =========================
-    // OUT → LISTA DE CHATS
+    // HEADER
+    // =========================
+
+    void SetupHeader(string title, bool isWorkChat, bool isRoot = false)
+    {
+        if (headerAvatar == null ||
+            headerTitle == null ||
+            headerSubtitle == null ||
+            headerButton == null ||
+            headerIcon1 == null ||
+            headerIcon2 == null)
+        {
+            Debug.LogError("HEADER MAL CONFIGURADO");
+            return;
+        }
+
+        headerTitle.text = title;
+        headerSubtitle.text = isWorkChat ? "Jornada " + GameManager.Instance.jornada : "";
+
+        // Avatar
+        headerAvatar.sprite = isRoot ? companyLogo : backIcon;
+
+        // RESET
+        headerButton.onClick.RemoveAllListeners();
+        headerIcon1.sprite = pinIcon;
+        headerIcon2.gameObject.SetActive(false);
+
+        // CLICK
+        if (isRoot)
+        {
+            headerButton.onClick.AddListener(() =>
+            {
+                selectedChatIndex = 0;
+                SetState(ChatState.IN);
+            });
+        }
+        else
+        {
+            headerButton.onClick.AddListener(() =>
+            {
+                SetState(ChatState.OUT);
+            });
+        }
+
+        // ICONOS
+        if (isRoot) return;
+
+        if (isWorkChat)
+        {
+            headerIcon1.sprite = pinIcon;
+            headerIcon1.gameObject.SetActive(true);
+
+            headerIcon2.sprite = trashIcon;
+            headerIcon2.gameObject.SetActive(true);
+        }
+        else
+        {
+            headerIcon1.sprite = optionsIcon;
+            headerIcon1.gameObject.SetActive(true);
+        }
+    }
+
+    // =========================
+    // OUT
     // =========================
 
     void LoadChatList()
     {
-        string[] chats = new string[]
-        {
-            "Last Minute Productions",
-            "Jefe",
-            "Mama",
-            "Amor",
-            "Jesse"
-        };
+        string[] chats = { "Jefe", "Mama", "Amor", "Jesse" };
 
         for (int i = 0; i < chats.Length; i++)
         {
             int index = i;
             var go = Instantiate(chatButtonPrefab, container);
 
-            // TEXTO
             var texts = go.GetComponentsInChildren<TextMeshProUGUI>();
             if (texts.Length > 0)
                 texts[0].text = chats[i];
 
-            // AVATAR
-            Transform pic = go.transform.Find("Picture");
+            // Avatar
+            var pic = go.transform.Find("Picture")?.GetComponent<Image>();
             if (pic != null)
             {
-                var img = pic.GetComponent<Image>();
-                if (img != null)
-                {
-                    if (chatAvatars != null && i < chatAvatars.Length)
-                        img.sprite = chatAvatars[i];
-                    else
-                        img.sprite = companyLogo;
-                }
+                pic.sprite = (chatAvatars != null && i < chatAvatars.Length)
+                    ? chatAvatars[i]
+                    : companyLogo;
             }
 
-            // BOTÓN (Border)
-            Transform border = go.transform.Find("Border");
-            if (border != null)
+            // Click
+            var btn = go.transform.Find("Border")?.GetComponent<Button>();
+            if (btn != null)
             {
-                var btn = border.GetComponent<Button>();
-                if (btn != null)
+                btn.onClick.RemoveAllListeners();
+                btn.onClick.AddListener(() =>
                 {
-                    btn.onClick.RemoveAllListeners();
-                    btn.onClick.AddListener(() =>
-                    {
-                        selectedChatIndex = index;
-                        SetState(ChatState.IN);
-                    });
-                }
+                    selectedChatIndex = index + 1;
+                    SetState(ChatState.IN);
+                });
             }
         }
     }
 
     // =========================
-    // IN → CONVERSACIÓN
+    // IN
     // =========================
 
     void LoadConversation()
     {
         if (selectedChatIndex == 0)
         {
-            CreateChatHeader("Last Minute Productions", true);
+            SetupHeader("Last Minute Productions", true, false); // FIX
             StartWorkChat();
         }
         else
         {
-            CreateChatHeader("Chat", false);
+            SetupHeader("Contacto", false, false); // FIX
             CreateEnemyMessage("Chat en construcción...");
-        }
-    }
-
-    void CreateChatHeader(string title, bool isWorkChat)
-    {
-        var go = Instantiate(chatButtonPrefab, container);
-
-        var texts = go.GetComponentsInChildren<TextMeshProUGUI>();
-
-        if (texts.Length > 0)
-            texts[0].text = title;
-
-        if (texts.Length > 1)
-        {
-            texts[1].text = isWorkChat
-                ? "Jornada " + GameManager.Instance.jornada
-                : "En linea";
-        }
-
-        // Avatar = BACK
-        var avatar = go.transform.Find("Picture").GetComponent<Image>();
-        avatar.sprite = backIcon;
-
-        // Click → volver a OUT
-        var btn = go.transform.Find("Border").GetComponent<Button>();
-        btn.onClick.RemoveAllListeners();
-        btn.onClick.AddListener(() =>
-        {
-            SetState(ChatState.OUT);
-        });
-
-        // Iconos (si existen)
-        var images = go.GetComponentsInChildren<Image>();
-        foreach (var img in images)
-        {
-            if (img.name.ToLower().Contains("icon"))
-            {
-                img.sprite = isWorkChat ? trashIcon : notifIcon;
-            }
         }
     }
 
@@ -167,23 +189,20 @@ public class ChatPanelController : MonoBehaviour
 
         CreateOption("Si, jefecito!", () =>
         {
-            CreateEnemyMessage("Esa es la actitud! Elijan evento:");
             ShowEventOptions();
-            CreateEnemyMessage("A la salida habrá cerveza para todos");
+            CreateEnemyMessage("Esa es la actitud! Elijan evento:");
         });
 
         CreateOption("No estoy seguro...", () =>
         {
-            CreateEnemyMessage("Estas seguro? Ja! Elijan sabiamente:");
             ShowEventOptions();
-            CreateEnemyMessage("Me voy a dormir una siesta. Despues hablamos");
+            CreateEnemyMessage("Estas seguro? Ja! Elijan sabiamente:");
         });
 
         CreateOption("Que mas da", () =>
         {
-            CreateEnemyMessage("Brindo por mas empleados como vos");
             ShowEventOptions();
-            CreateEnemyMessage("Suerte a todos");
+            CreateEnemyMessage("Brindo por mas empleados como vos");
         });
     }
 
@@ -191,34 +210,34 @@ public class ChatPanelController : MonoBehaviour
     {
         ClearOptions();
 
-        string[] options = new string[]
-        {
-            "SHOW DE ROCK",
-            "STAND UP",
-            "PELEA DE BOXEO"
-        };
+        string[] options = { "SHOW DE ROCK", "STAND UP", "PELEA DE BOXEO" };
 
         CreateHorizontalOptions(options, (index) =>
         {
-            string name = options[index];
-            GameManager.Instance.SetEvent(name, name);
+            GameManager.Instance.SetEvent(options[index], options[index]);
             UIManager.Instance.ShowSimulation();
         });
     }
 
     // =========================
-    // CREACIÓN UI
+    // UI CREATION
     // =========================
 
     void CreateEnemyMessage(string text)
     {
         var go = Instantiate(messageEnemyPrefab, container);
 
-        var tmp = go.GetComponentInChildren<TextMeshProUGUI>();
-        tmp.text = text;
+        go.GetComponentInChildren<TextMeshProUGUI>().text = text;
 
-        var avatar = go.transform.Find("Avatar/Picture").GetComponent<Image>();
-        avatar.sprite = bossAvatar;
+        var avatar = go.transform.Find("Avatar/Picture")?.GetComponent<Image>();
+        if (avatar != null)
+        {
+            avatar.sprite = (selectedChatIndex != 0 &&
+                             chatAvatars != null &&
+                             selectedChatIndex < chatAvatars.Length)
+                             ? chatAvatars[selectedChatIndex]
+                             : bossAvatar;
+        }
 
         ScrollToBottom();
     }
@@ -227,11 +246,11 @@ public class ChatPanelController : MonoBehaviour
     {
         var go = Instantiate(messagePlayerPrefab, container);
 
-        var tmp = go.GetComponentInChildren<TextMeshProUGUI>();
-        tmp.text = text;
+        go.GetComponentInChildren<TextMeshProUGUI>().text = text;
 
-        var avatar = go.transform.Find("Avatar/Picture").GetComponent<Image>();
-        avatar.sprite = playerAvatar;
+        var avatar = go.transform.Find("Avatar/Picture")?.GetComponent<Image>();
+        if (avatar != null)
+            avatar.sprite = playerAvatar;
 
         ScrollToBottom();
     }
@@ -240,8 +259,7 @@ public class ChatPanelController : MonoBehaviour
     {
         var go = Instantiate(optionVerticalPrefab, container);
 
-        var tmp = go.GetComponentInChildren<TextMeshProUGUI>();
-        tmp.text = text;
+        go.GetComponentInChildren<TextMeshProUGUI>().text = text;
 
         var btn = go.GetComponent<Button>();
         if (btn != null)
@@ -261,7 +279,6 @@ public class ChatPanelController : MonoBehaviour
     void CreateHorizontalOptions(string[] texts, System.Action<int> onClick)
     {
         var go = Instantiate(optionHorizontalPrefab, container);
-
         var buttons = go.GetComponentsInChildren<Button>();
 
         for (int i = 0; i < buttons.Length; i++)
@@ -273,10 +290,7 @@ public class ChatPanelController : MonoBehaviour
             }
 
             int index = i;
-
-            var tmp = buttons[i].GetComponentInChildren<TextMeshProUGUI>();
-            tmp.text = texts[i];
-
+            buttons[i].GetComponentInChildren<TextMeshProUGUI>().text = texts[i];
             buttons[i].onClick.RemoveAllListeners();
             buttons[i].onClick.AddListener(() => onClick(index));
         }
@@ -285,30 +299,23 @@ public class ChatPanelController : MonoBehaviour
     }
 
     // =========================
-    // LIMPIEZA
+    // CLEAN
     // =========================
 
     void ClearContainer()
     {
         for (int i = container.childCount - 1; i >= 0; i--)
-        {
             Destroy(container.GetChild(i).gameObject);
-        }
     }
 
     void ClearOptions()
     {
         for (int i = container.childCount - 1; i >= 0; i--)
         {
-            var child = container.GetChild(i);
-            if (child.GetComponent<Button>() != null)
-                Destroy(child.gameObject);
+            if (container.GetChild(i).GetComponent<Button>() != null)
+                Destroy(container.GetChild(i).gameObject);
         }
     }
-
-    // =========================
-    // SCROLL
-    // =========================
 
     void ScrollToBottom()
     {
