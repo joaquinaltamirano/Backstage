@@ -56,10 +56,10 @@ public class ChatPanelController : MonoBehaviour
         string[] chats = new string[]
         {
             "Last Minute Productions",
-            "Amigo",
+            "Jefe",
             "Mama",
             "Amor",
-            "Random"
+            "Jesse"
         };
 
         for (int i = 0; i < chats.Length; i++)

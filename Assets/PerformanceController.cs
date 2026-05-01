@@ -15,6 +15,7 @@ public class PerformanceController : MonoBehaviour
     [Header("Comments")]
     public Transform commentsContainer;
     public GameObject commentPrefab;
+    public Sprite[] commentAvatars;
 
     int maxXP = 100;
 
@@ -81,6 +82,13 @@ public class PerformanceController : MonoBehaviour
         for (int i = 0; i < amount; i++)
         {
             var go = Instantiate(commentPrefab, commentsContainer);
+
+            var avatar = go.transform.Find("Avatar/Picture").GetComponent<UnityEngine.UI.Image>();
+
+            if (commentAvatars != null && commentAvatars.Length > 0)
+            {
+                avatar.sprite = commentAvatars[Random.Range(0, commentAvatars.Length)];
+            }
 
             var texts = go.GetComponentsInChildren<TextMeshProUGUI>();
 
