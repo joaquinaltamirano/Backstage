@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using TMPro;
 
 public class PerformanceController : MonoBehaviour
@@ -7,11 +7,14 @@ public class PerformanceController : MonoBehaviour
     public TextMeshProUGUI moneyResultText;
     public TextMeshProUGUI chaosText;
     public TextMeshProUGUI actualXPText;
-    public TextMeshProUGUI xpLeftText;
     public UnityEngine.UI.Image xpBar;
     public UnityEngine.UI.Image badgeImage;
     public TMPro.TextMeshProUGUI titleText;
     public Sprite[] badgeSprites;
+
+    [Header("Comments")]
+    public Transform commentsContainer;
+    public GameObject commentPrefab;
 
     int maxXP = 100;
 
@@ -28,17 +31,17 @@ public class PerformanceController : MonoBehaviour
 
     public void LoadResult()
     {
-        var player = GameManager.Instance.player;
-        var result = GameManager.Instance.lastResult;
+        var gm = GameManager.Instance;
+        var result = gm.lastResult;
 
         // resultados
         xpResultText.text = "+" + result.xpEarned;
         moneyResultText.text = "+" + result.moneyEarned;
         chaosText.text = result.chaos + "%";
 
-        // SIMULACI�N
-        int tempXP = player.currentXP + result.xpEarned;
-        int tempLevel = player.level;
+        // SIMULACIÓN (preview sin aplicar)
+        int tempXP = gm.player.currentXP + result.xpEarned;
+        int tempLevel = gm.player.level;
 
         while (tempXP >= maxXP)
         {
@@ -46,12 +49,11 @@ public class PerformanceController : MonoBehaviour
             tempLevel++;
         }
 
-        // actualizar XP UI
+        // XP UI
         actualXPText.text = tempXP.ToString();
-        xpLeftText.text = "/" + maxXP;
         xpBar.fillAmount = (float)tempXP / maxXP;
 
-        // actualizar badge + t�tulo
+        // badge + título
         int index = tempLevel - 1;
 
         if (index >= badgeSprites.Length)
@@ -60,11 +62,47 @@ public class PerformanceController : MonoBehaviour
         badgeImage.sprite = badgeSprites[index];
         titleText.text = titles[index];
 
-        // opcional: aviso de level up
-        if (tempLevel > player.level)
+        // debug level up
+        if (tempLevel > gm.player.level)
         {
-            Debug.Log("LEVEL UP EN PERFORMANCE!");
+            Debug.Log("LEVEL UP!");
         }
+
+        LoadComments();
+    }
+    void LoadComments()
+    {
+        // limpiar
+        for (int i = commentsContainer.childCount - 1; i >= 0; i--)
+            Destroy(commentsContainer.GetChild(i).gameObject);
+
+        int amount = Random.Range(1, 4);
+
+        for (int i = 0; i < amount; i++)
+        {
+            var go = Instantiate(commentPrefab, commentsContainer);
+
+            var texts = go.GetComponentsInChildren<TextMeshProUGUI>();
+
+            texts[0].text = "User_" + Random.Range(100, 999);
+            texts[1].text = GetRandomComment();
+            texts[2].text = Random.Range(0, 99).ToString();
+            texts[3].text = Random.Range(0, 99).ToString();
+        }
+    }
+
+    string GetRandomComment()
+    {
+        string[] comments =
+        {
+        "Increíble show!",
+        "Muy flojo...",
+        "El sonido fue terrible",
+        "La rompieron 🔥",
+        "Podría haber sido mejor"
+    };
+
+        return comments[Random.Range(0, comments.Length)];
     }
 
     public void Continue()

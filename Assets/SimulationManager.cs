@@ -1,14 +1,12 @@
 using UnityEngine;
 
-public class SimulationManager : MonoBehaviour
+public class SimulationController : MonoBehaviour
 {
-    public GameplaySimulator simulator;
-
-    public void FinishGame()
+    public void StartSimulation()
     {
-        var result = simulator.Simulate();
+        var sim = new GameplaySimulator();
 
-        GameManager.Instance.lastResult = result;
+        GameManager.Instance.lastResult = sim.Simulate();
 
         UIManager.Instance.ShowPerformance();
     }

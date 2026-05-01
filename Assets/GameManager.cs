@@ -1,52 +1,41 @@
 ﻿using UnityEngine;
-
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
-    public int jornada = 1;
     public PlayerData player;
     public GameplayResult lastResult;
-    public string currentEventName;
-    public string currentEventType;
+    public int jornada = 1;
 
     void Awake()
     {
-        if (Instance == null)
-        {
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
+        Instance = this;
 
-            player = new PlayerData(); 
-        }
-        else
+        if (player == null)
         {
-            Destroy(gameObject);
+            player = new PlayerData();
+            player.money = 100;
+            player.currentXP = 0;
+            player.level = 1;
         }
     }
 
     public void ApplyResult()
     {
-        player.currentXP += lastResult.xpEarned;
         player.money += lastResult.moneyEarned;
+        player.currentXP += lastResult.xpEarned;
 
-        CheckLevelUp();
-    }
-
-    void CheckLevelUp()
-    {
-        while (player.currentXP >= player.maxXP)
+        while (player.currentXP >= 100)
         {
-            player.currentXP -= player.maxXP;
+            player.currentXP -= 100;
             player.level++;
-
-            Debug.Log("LEVEL UP → " + player.level);
         }
+
+        jornada++;
     }
 
-    public void SetEvent(string eventName, string eventType)
+    public void SetEvent(string name, string type)
     {
-        currentEventName = eventName;
-        currentEventType = eventType;
+        Debug.Log("Evento elegido: " + name);
     }
 }

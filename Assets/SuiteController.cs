@@ -1,58 +1,46 @@
-using UnityEngine;
-using TMPro;
+﻿using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class SuiteController : MonoBehaviour
 {
     public TextMeshProUGUI moneyText;
-
-    public TextMeshProUGUI actualXPText;
-    public TextMeshProUGUI xpLeftText;
-    public TMPro.TextMeshProUGUI titleText;
+    public TextMeshProUGUI xpText;
     public Image xpBar;
+    public Image badgeImage;
+    public TextMeshProUGUI titleText;
+
+    public Sprite[] badgeSprites;
 
     int maxXP = 100;
 
-    public UnityEngine.UI.Image badgeImage;
-    public Sprite[] badgeSprites;
-
-
     string[] titles = new string[]
-{
-    "Just a Roadie",
-    "Rookie Roadie",
-    "Stage Hand",
-    "Crew Member",
-    "Show Runner"
-};
-
-    void OnEnable()
     {
-        Refresh();
-    }
+        "Just a Roadie",
+        "Rookie Roadie",
+        "Stage Hand",
+        "Crew Member",
+        "Show Runner"
+    };
 
     public void Refresh()
     {
         var player = GameManager.Instance.player;
 
+        // MONEY
         moneyText.text = player.money.ToString();
 
-        actualXPText.text = player.currentXP.ToString();
-        xpLeftText.text = "/" + maxXP;
+        // XP
+        xpText.text = player.currentXP.ToString();
+        xpBar.fillAmount = (float)player.currentXP / maxXP;
 
-        float progress = (float)player.currentXP / maxXP;
-        xpBar.fillAmount = progress;
+        // LEVEL → badge + title
+        int index = player.level - 1;
 
-        int levelIndex = GameManager.Instance.player.level - 1;
+        if (index >= badgeSprites.Length)
+            index = badgeSprites.Length - 1;
 
-        // evitar crash si pasa de 5
-        if (levelIndex >= badgeSprites.Length)
-            levelIndex = badgeSprites.Length - 1;
-
-        // badge
-        badgeImage.sprite = badgeSprites[levelIndex];
-
-        // t�tulo
-        titleText.text = titles[levelIndex];
+        badgeImage.sprite = badgeSprites[index];
+        titleText.text = titles[index];
     }
 }
