@@ -22,13 +22,12 @@ public class PlayerSaveData
     public string EquippedShoes;
     public string EquippedAura;
 
-    public int Ambition;
-    public int ChaosControl;
-    public int Authority;
-    public int Speed;
+    public RoadieStats Stats;
 
     public bool MusicEnabled;
     public bool SoundEnabled;
+
+    public PlayerFlags Flags;
 
     public string Language;
 
@@ -53,10 +52,9 @@ public class PlayerSaveData
         EquippedShoes = "";
         EquippedAura = "";
 
-        Ambition = 0;
-        ChaosControl = 0;
-        Authority = 0;
-        Speed = 0;
+        Stats = new RoadieStats();
+
+        Flags = new PlayerFlags();
 
         MusicEnabled = true;
         SoundEnabled = true;
