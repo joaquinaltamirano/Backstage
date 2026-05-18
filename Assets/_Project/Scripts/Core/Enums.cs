@@ -1,0 +1,112 @@
+using UnityEngine;
+
+public class Enums
+{
+    public enum EventType
+    {
+        RockShow,
+        PopConcert,
+        MetalConcert,
+        StandUp,
+        Theater,
+        Boxing,
+        MMA,
+        Basketball,
+        Tennis,
+        PoliticalMeeting
+    }
+
+    public enum IncidentSeverity
+    {
+        Minor,
+        Medium,
+        Urgent,
+        Critical,
+        Progressive
+    }
+
+    public enum ZoneType
+    {
+        Hub,
+        Stage,
+        Bathroom,
+        Backstage,
+        SoundRoom,
+        DressingRoom,
+        Parking,
+        Bar,
+        VIP,
+        Corridor
+    }
+
+    public enum ChatType
+    {
+        Work,
+        Boss,
+        Jesse,
+        Mom,
+        Partner,
+        Frank,
+        WrongNumber,
+        Lou,
+        Eli,
+        Gus,
+        Marco,
+        Niko,
+        EventGuest
+    }
+
+    public enum CosmeticType
+    {
+        HairHat,
+        CoolStuff,
+        Shirt,
+        Coat,
+        Trousers,
+        Shoes,
+        Aura
+    }
+
+    public enum ItemRarity
+    {
+        Common,
+        Rare,
+        Epic,
+        Legendary
+    }
+
+    public enum MinigameType
+    {
+        CableConnect,
+        ValveSync,
+        FuseRepair,
+        CrowdControl,
+        Cleaning,
+        SoundBalance,
+        PowerReset,
+        ItemSearch,
+        TimingPress,
+        MemorySequence,
+        QuickSort,
+        WiringPuzzle
+    }
+
+    public enum RoadieStatType
+    {
+        Ambition,
+        ChaosControl,
+        Authority,
+        Speed
+    }
+
+    public enum RewardType
+    {
+        Coins,
+        XP,
+        RoadiePoints,
+        Cosmetic,
+        Badge,
+        Hardware,
+        ChatUnlock
+    }
+}
