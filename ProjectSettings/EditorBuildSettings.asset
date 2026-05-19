@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: 48231d4a445533b4fb5c0133d1b8c153
   - enabled: 1
-    path: Assets/Scenes/App.unity
+    path: Assets/_Project/Scenes/App.unity
     guid: 64adf262e1e2e2c4ca6888c5fd03019d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
