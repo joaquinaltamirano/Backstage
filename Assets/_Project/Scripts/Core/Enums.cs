@@ -1,8 +1,4 @@
-using UnityEngine;
-
-public class Enums
-{
-    public enum EventType
+public enum EventType
     {
         RockShow,
         PopConcert,
@@ -109,4 +105,15 @@ public class Enums
         Hardware,
         ChatUnlock
     }
-}
+
+    public enum ShopCategory
+    {
+        Hair,
+        CoolStuff,
+        Shirt,
+        Coat,
+        Trousers,
+        Shoes,
+        Aura,
+        Hardware
+    }
