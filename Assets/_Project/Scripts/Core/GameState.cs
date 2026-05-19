@@ -1,17 +1,12 @@
-using UnityEngine;
-
-public class GameState
+public enum GameState
 {
-    public enum GameStateType
-    {
-        Menu,
-        Suite,
-        Gameplay,
-        Performance,
-        Shop,
-        Roadie,
-        Gallery,
-        Settings,
-        Loading
-    }
+    Menu,
+    Suite,
+    Gameplay,
+    Performance,
+    Shop,
+    Roadie,
+    Gallery,
+    Settings,
+    Loading
 }
