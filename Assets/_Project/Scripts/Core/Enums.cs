@@ -1,3 +1,9 @@
+public enum ChatState
+{
+    OUT,
+    IN
+}
+
 public enum EventType
     {
         RockShow,
