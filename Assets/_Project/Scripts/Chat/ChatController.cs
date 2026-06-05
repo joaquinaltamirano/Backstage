@@ -13,6 +13,8 @@ public class ChatController : MonoBehaviour
     public ChatData CurrentChat;
     public ChatState CurrentState;
 
+    private ChatData lastOpenedChat;
+
     [Header("Header")]
     public Button HeaderButton;
     public Button Avatar;
@@ -21,15 +23,30 @@ public class ChatController : MonoBehaviour
     public TMP_Text Subtitle;
 
     public GameObject i1;
-    public GameObject i2;
+    public Image i2;
 
-    [Header("Sprites")]
+    [Header("Avatars")]
     public Sprite LMPAvatar;
     public Sprite BackIcon;
 
     public Sprite BossAvatar;
     public Sprite MomAvatar;
     public Sprite JesseAvatar;
+    public Sprite CaralocoAvatar;
+
+    [Header("Icons")]
+    public Sprite RedDotIcon;
+
+    public Sprite PinIcon;
+    public Sprite TrashIcon;
+    public Sprite LMPIcon;
+    public Sprite HomeIcon;
+    public Sprite WarningIcon;
+    public Sprite UnknownIcon;
+    public Sprite MicrophoneIcon;
+    public Sprite PercentIcon;
+    public Sprite ShakaIcon;
+    public Sprite SixtySevenIcon;
 
     [Header("Scroll")]
     public Transform Content;
@@ -88,15 +105,22 @@ public class ChatController : MonoBehaviour
             IsUnlocked = true,
             HasUnreadMessages = true
         });
+
+        // Eventual test
+        FixedChats.Add(new ChatData()
+        {
+            ChatId = "CARALOCO",
+            DisplayName = "Caraloco",
+            ChatType = ChatType.Caraloco,
+            IsPermanent = false,
+            IsUnlocked = true,
+            HasUnreadMessages = true
+        });
     }
 
     public void OpenWorkChat()
     {
         CurrentChat = null;
-
-        Debug.Log(
-            "Opened LMP"
-        );
 
         OpenInState();
     }
@@ -104,22 +128,29 @@ public class ChatController : MonoBehaviour
     public void OpenChat(ChatData chat)
     {
         CurrentChat = chat;
+        lastOpenedChat = chat;
 
-        Debug.Log(
-            "Opened: " +
-            chat.DisplayName
-        );
+        chat.HasUnreadMessages =
+            false;
 
         OpenInState();
     }
 
     public void CloseChat()
     {
-        CurrentChat = null;
+        // Remove eventual only if it was opened
+        if (
+            lastOpenedChat != null
+            && !lastOpenedChat.IsPermanent
+        )
+        {
+            FixedChats.Remove(
+                lastOpenedChat
+            );
+        }
 
-        Debug.Log(
-            "Back to OUT"
-        );
+        CurrentChat = null;
+        lastOpenedChat = null;
 
         OpenOutState();
     }
@@ -184,8 +215,15 @@ public class ChatController : MonoBehaviour
         Subtitle.text =
             "Jornada X";
 
+        // i1 = pin
         i1.SetActive(true);
-        i2.SetActive(false);
+
+        // i2 = red dot
+        i2.gameObject
+            .SetActive(true);
+
+        i2.sprite =
+            RedDotIcon;
 
         HeaderButton.interactable =
             true;
@@ -207,34 +245,12 @@ public class ChatController : MonoBehaviour
         avatarImage.sprite =
             BackIcon;
 
-        if (CurrentChat == null)
-        {
-            Title.text =
-                "Last Minute Productions";
-
-            Subtitle.text =
-                "Work Chat";
-        }
-        else
-        {
-            Title.text =
-                CurrentChat.DisplayName;
-
-            Subtitle.text =
-                CurrentChat.ChatType
-                    .ToString();
-        }
-
-        i1.SetActive(false);
-
-        i2.SetActive(
-            CurrentChat != null
-            && CurrentChat
-                .HasUnreadMessages
-        );
-
-        HeaderButton.interactable =
+        // kill header completely
+        HeaderButton.enabled =
             false;
+
+        HeaderButton.onClick
+            .RemoveAllListeners();
 
         Avatar.onClick
             .RemoveAllListeners();
@@ -243,6 +259,59 @@ public class ChatController : MonoBehaviour
             .AddListener(
                 CloseChat
             );
+
+        // LMP
+        if (CurrentChat == null)
+        {
+            Title.text =
+                "Last Minute Productions";
+
+            Subtitle.text =
+                "Jornada X";
+
+            // i1 = pin
+            i1.SetActive(true);
+
+            // i2 = trash
+            i2.gameObject
+                .SetActive(true);
+
+            i2.sprite =
+                TrashIcon;
+
+            return;
+        }
+
+        // normal chats
+        Title.text =
+            CurrentChat.DisplayName;
+
+        Subtitle.text =
+            CurrentChat.IsPermanent
+            ? GenerateLastSeen()
+            : "Chat Eventual";
+
+        i1.SetActive(false);
+
+        Sprite icon =
+            GetChatIcon(
+                CurrentChat
+                .ChatType
+            );
+
+        if (icon != null)
+        {
+            i2.gameObject
+                .SetActive(true);
+
+            i2.sprite =
+                icon;
+        }
+        else
+        {
+            i2.gameObject
+                .SetActive(false);
+        }
     }
 
     private Sprite GetAvatar(
@@ -260,9 +329,64 @@ public class ChatController : MonoBehaviour
             case ChatType.Jesse:
                 return JesseAvatar;
 
+            case ChatType.Caraloco:
+                return CaralocoAvatar;
+
             default:
                 return LMPAvatar;
         }
+    }
+
+    private Sprite GetChatIcon(
+        ChatType type
+    )
+    {
+        switch (type)
+        {
+            case ChatType.Boss:
+            case ChatType.Jesse:
+            case ChatType.Lou:
+            case ChatType.Gus:
+            case ChatType.Eli:
+                return LMPIcon;
+
+            case ChatType.Mom:
+                return HomeIcon;
+
+            case ChatType.Frank:
+                return WarningIcon;
+
+            case ChatType.Unknown:
+                return UnknownIcon;
+
+            case ChatType.Guest:
+                return MicrophoneIcon;
+
+            case ChatType.Marco:
+                return PercentIcon;
+
+            case ChatType.Joaquin:
+                return ShakaIcon;
+
+            case ChatType.Caraloco:
+                return SixtySevenIcon;
+
+            default:
+                return null;
+        }
+    }
+
+    private string GenerateLastSeen()
+    {
+        int hour =
+            Random.Range(0, 24);
+
+        int minute =
+            Random.Range(0, 60);
+
+        return
+            $"Ult. vez en linea " +
+            $"{hour:00}:{minute:00}";
     }
 
     private void SpawnBuildingMessage()

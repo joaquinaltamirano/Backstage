@@ -49,13 +49,14 @@ public enum EventType
         Mom,
         Partner,
         Frank,
-        WrongNumber,
+        Unknown,
         Lou,
         Eli,
         Gus,
         Marco,
-        Niko,
-        EventGuest
+        Caraloco,
+        Guest,
+        Joaquin
     }
 
     public enum CosmeticType
