@@ -43,11 +43,53 @@ public class SaveManager : MonoBehaviour
 
             CurrentSave = JsonUtility.FromJson<PlayerSaveData>(json);
 
+            ApplyDefaultValues();
+
             Debug.Log("Save Loaded");
         }
         else
         {
             CreateNewSave();
+        }
+    }
+
+    private void ApplyDefaultValues()
+    {
+        if (CurrentSave == null)
+        {
+            CurrentSave = new PlayerSaveData();
+            return;
+        }
+
+        // Fix saves viejos
+        if (string.IsNullOrEmpty(CurrentSave.CurrentBadgeId))
+        {
+            CurrentSave.CurrentBadgeId = "badge_0";
+        }
+
+        if (CurrentSave.UnlockedBadges == null)
+        {
+            CurrentSave.UnlockedBadges = new();
+        }
+
+        if (CurrentSave.UnlockedChats == null)
+        {
+            CurrentSave.UnlockedChats = new();
+        }
+
+        if (CurrentSave.OwnedCosmetics == null)
+        {
+            CurrentSave.OwnedCosmetics = new();
+        }
+
+        if (CurrentSave.Stats == null)
+        {
+            CurrentSave.Stats = new RoadieStats();
+        }
+
+        if (CurrentSave.Flags == null)
+        {
+            CurrentSave.Flags = new PlayerFlags();
         }
     }
 
@@ -58,5 +100,18 @@ public class SaveManager : MonoBehaviour
         SaveGame();
 
         Debug.Log("New Save Created");
+    }
+
+    // Quality of life
+    public void DeleteSave()
+    {
+        if (File.Exists(savePath))
+        {
+            File.Delete(savePath);
+        }
+
+        CreateNewSave();
+
+        Debug.Log("Save Deleted");
     }
 }

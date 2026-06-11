@@ -70,6 +70,13 @@ public class PerformanceController : MonoBehaviour
     private void OnContinue()
     {
         Debug.Log(
+            "Processing progression..."
+        );
+
+        ProgressionManager.Instance
+            .ProcessRunRewards();
+
+        Debug.Log(
             "Returning to Suite..."
         );
 

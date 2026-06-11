@@ -4,5 +4,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "ProgressionDatabase", menuName = "Backstage/Progression Database")]
 public class ProgressionDatabase : ScriptableObject
 {
-    public List<LevelRewardData> Levels;
+    public List<LevelRewardData> levelRewards;
+
+    public List<BadgeData> badges;
 }
