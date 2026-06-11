@@ -6,11 +6,14 @@ public class GameManager : MonoBehaviour
 
     public GameState CurrentState;
 
+    public PerformanceResultData CurrentRunResult;
+
     private void Awake()
     {
         if (Instance == null)
         {
             Instance = this;
+
             DontDestroyOnLoad(gameObject);
         }
         else

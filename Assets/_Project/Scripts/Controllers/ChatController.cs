@@ -120,9 +120,12 @@ public class ChatController : MonoBehaviour
 
     public void OpenWorkChat()
     {
-        CurrentChat = null;
-
-        OpenInState();
+        ScreenManager.Instance
+        .OpenScreen(
+            ScreenManager
+            .ScreenType
+            .Simulation
+        );
     }
 
     public void OpenChat(ChatData chat)
