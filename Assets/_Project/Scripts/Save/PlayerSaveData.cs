@@ -8,12 +8,12 @@ public class PlayerSaveData
     public int Coins;
 
     public int RoadiePoints;
-
-    // NUEVO
     public string CurrentBadgeId;
 
     public List<string> UnlockedBadges;
     public List<string> UnlockedChats;
+    public List<string> UnlockedScreens;
+    public List<string> PendingNotifications;
 
     public List<string> OwnedCosmetics;
 
@@ -42,11 +42,12 @@ public class PlayerSaveData
 
         RoadiePoints = 0;
 
-        // NUEVO
         CurrentBadgeId = "badge_0";
 
         UnlockedBadges = new List<string>();
         UnlockedChats = new List<string>();
+        UnlockedScreens = new List<string>();
+        PendingNotifications = new List<string>();
 
         OwnedCosmetics = new List<string>();
 

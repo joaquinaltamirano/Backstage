@@ -12,4 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d032029ac6e1bd44e87fb42c017f491e, type: 3}
   m_Name: ProgressionDatabase
   m_EditorClassIdentifier: Assembly-CSharp::ProgressionDatabase
-  Levels: []
+  levelRewards:
+  - level: 1
+    xpRequired: 50
+    unlockType: 0
+    unlockId: badge_1
+  - level: 2
+    xpRequired: 100
+    unlockType: 2
+    unlockId: shop
+  badges:
+  - badgeId: badge_1
+    badgeTitle: Just A Roadie
+    badgeSprite: {fileID: 1637954016605795844, guid: 2c91e0d81c99c1b4ebb7980ffaeec433, type: 3}
+    coinReward: 40
+    roadiePointsReward: 2

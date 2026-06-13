@@ -7,6 +7,7 @@ public class SuiteController : MonoBehaviour
     [Header("Navigation")]
     [SerializeField] private Button backButton;
     [SerializeField] private Button moneyButton;
+    [SerializeField] private TMP_Text moneyText;
     [SerializeField] private Button roadieButton;
     [SerializeField] private Button shopButton;
 
@@ -18,12 +19,37 @@ public class SuiteController : MonoBehaviour
     [SerializeField] private Image badgeImage;
     [SerializeField] private Button infoButton;
 
+    [SerializeField] private GameObject redDotShop;
+
+    [SerializeField] private GameObject redDotRoadie;
+
     [Header("Chat")]
     [SerializeField] private Transform chatContent;
+
+    [SerializeField]
+    private UnlockPopupController unlockPopup;
+    [SerializeField]
+    private MoneyPopupController moneyPopup;
 
     private void Start()
     {
         RefreshSuite();
+
+        shopButton.onClick
+    .AddListener(OnShopClicked);
+
+        roadieButton.onClick
+            .AddListener(OnRoadieClicked);
+
+        infoButton.onClick
+    .AddListener(
+        unlockPopup.OpenPopup
+    );
+
+        moneyButton.onClick
+    .AddListener(
+        moneyPopup.OpenPopup
+    );
     }
 
     private void OnEnable()
@@ -35,6 +61,9 @@ public class SuiteController : MonoBehaviour
     {
         PlayerSaveData save =
             SaveManager.Instance.CurrentSave;
+
+        moneyText.text =
+    save.Coins.ToString();
 
         BadgeData currentBadge =
             ProgressionManager.Instance
@@ -78,8 +107,83 @@ public class SuiteController : MonoBehaviour
             xpBar.fillAmount = 1f;
         }
 
+        RefreshButtons();
+        RefreshNotifications();
+
         Debug.Log(
             "Suite refreshed."
         );
+    }
+
+    private void RefreshNotifications()
+    {
+        PlayerSaveData save =
+            SaveManager.Instance.CurrentSave;
+
+        bool showShopDot =
+            save.PendingNotifications
+            .Contains("shop");
+
+        bool showRoadieDot =
+            save.PendingNotifications
+            .Contains("roadie");
+
+        redDotShop.SetActive(
+            showShopDot
+        );
+
+        redDotRoadie.SetActive(
+            showRoadieDot
+        );
+    }
+
+    private void OnShopClicked()
+    {
+        RemoveNotification("shop");
+    }
+
+    private void OnRoadieClicked()
+    {
+        RemoveNotification("roadie");
+    }
+
+    private void RemoveNotification(
+        string notificationId
+    )
+    {
+        PlayerSaveData save =
+            SaveManager.Instance.CurrentSave;
+
+        if (save.PendingNotifications
+            .Contains(notificationId))
+        {
+            save.PendingNotifications
+                .Remove(notificationId);
+
+            SaveManager.Instance
+                .SaveGame();
+
+            RefreshNotifications();
+        }
+    }
+
+    private void RefreshButtons()
+    {
+        PlayerSaveData save =
+            SaveManager.Instance.CurrentSave;
+
+        bool shopUnlocked =
+            save.UnlockedScreens
+            .Contains("shop");
+
+        bool roadieUnlocked =
+            save.UnlockedScreens
+            .Contains("roadie");
+
+        shopButton.interactable =
+            shopUnlocked;
+
+        roadieButton.interactable =
+            roadieUnlocked;
     }
 }

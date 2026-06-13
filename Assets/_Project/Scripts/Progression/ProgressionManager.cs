@@ -67,7 +67,25 @@ public class ProgressionManager : MonoBehaviour
                 break;
 
             case UnlockType.Screen:
-                Debug.Log($"Screen unlocked: {reward.unlockId}");
+
+                if (!save.UnlockedScreens
+                    .Contains(reward.unlockId))
+                {
+                    save.UnlockedScreens
+                        .Add(reward.unlockId);
+                }
+
+                if (!save.PendingNotifications
+    .Contains(reward.unlockId))
+                {
+                    save.PendingNotifications
+                        .Add(reward.unlockId);
+                }
+
+                Debug.Log(
+                    $"Screen unlocked: {reward.unlockId}"
+                );
+
                 break;
         }
     }
@@ -110,5 +128,15 @@ public class ProgressionManager : MonoBehaviour
 
         return database.badges
             .FirstOrDefault(b => b.badgeId == badgeId);
+    }
+
+    public BadgeData GetBadge(
+    string badgeId
+)
+    {
+        return database.badges
+            .FirstOrDefault(
+                b => b.badgeId == badgeId
+            );
     }
 }

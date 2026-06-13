@@ -9,6 +9,9 @@ public class SaveManager : MonoBehaviour
 
     private string savePath;
 
+    [SerializeField]
+    private bool resetSaveOnPlay;
+
     private void Awake()
     {
         if (Instance == null)
@@ -16,9 +19,18 @@ public class SaveManager : MonoBehaviour
             Instance = this;
             DontDestroyOnLoad(gameObject);
 
-            savePath = Application.persistentDataPath + "/save.json";
+            savePath =
+    Application.persistentDataPath
+    + "/save.json";
 
-            LoadGame();
+            if (resetSaveOnPlay)
+            {
+                DeleteSave();
+            }
+            else
+            {
+                LoadGame();
+            }
         }
         else
         {
@@ -75,6 +87,16 @@ public class SaveManager : MonoBehaviour
         if (CurrentSave.UnlockedChats == null)
         {
             CurrentSave.UnlockedChats = new();
+        }
+
+        if (CurrentSave.UnlockedScreens == null)
+        {
+            CurrentSave.UnlockedScreens = new();
+        }
+
+        if (CurrentSave.PendingNotifications == null)
+        {
+            CurrentSave.PendingNotifications = new();
         }
 
         if (CurrentSave.OwnedCosmetics == null)
