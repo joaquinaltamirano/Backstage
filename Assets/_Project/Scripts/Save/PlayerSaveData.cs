@@ -13,6 +13,8 @@ public class PlayerSaveData
     public List<string> UnlockedBadges;
     public List<string> UnlockedChats = new();
     public List<string> UnreadChats = new();
+    public string LastOpenedChatId = "";
+
     public List<string> UnlockedScreens;
     public List<string> PendingNotifications;
 

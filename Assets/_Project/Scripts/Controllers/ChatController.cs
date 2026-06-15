@@ -113,6 +113,16 @@ public class ChatController : MonoBehaviour
                 chat.ChatId
             );
 
+        SaveManager
+    .Instance
+    .CurrentSave
+    .LastOpenedChatId =
+        chat.ChatId;
+
+        SaveManager
+            .Instance
+            .SaveGame();
+
         OpenInState();
     }
 
@@ -144,15 +154,85 @@ public class ChatController : MonoBehaviour
 
         SetupWorkHeader();
 
+        List<ChatData>
+    orderedChats =
+        new(
+            FixedChats
+        );
+
+        PlayerSaveData save =
+    SaveManager
+    .Instance
+    .CurrentSave;
+
+        orderedChats.Sort(
+            (a, b) =>
+            {
+                // unread arriba
+                if (
+                    a.HasUnreadMessages
+                    !=
+                    b.HasUnreadMessages
+                )
+                {
+                    return b
+                        .HasUnreadMessages
+                        .CompareTo(
+                            a
+                            .HasUnreadMessages
+                        );
+                }
+
+                // ultimo abierto arriba
+                bool aLast =
+                    a.ChatId
+                    ==
+                    save
+                    .LastOpenedChatId;
+
+                bool bLast =
+                    b.ChatId
+                    ==
+                    save
+                    .LastOpenedChatId;
+
+                if (aLast != bLast)
+                {
+                    return bLast
+                        .CompareTo(
+                            aLast
+                        );
+                }
+
+                // unlocked arriba
+                if (
+                    a.IsUnlocked
+                    !=
+                    b.IsUnlocked
+                )
+                {
+                    return b
+                        .IsUnlocked
+                        .CompareTo(
+                            a
+                            .IsUnlocked
+                        );
+                }
+
+                return 0;
+            }
+        );
+
         foreach (
-    ChatData chat
-    in FixedChats
-)
+            ChatData chat
+            in orderedChats
+        )
         {
             bool shouldShow =
                 chat.IsUnlocked
                 ||
                 chat.ChatId
+                    .ToLower()
                 == "boss";
 
             if (!shouldShow)
@@ -192,6 +272,12 @@ public class ChatController : MonoBehaviour
 
     private void SetupWorkHeader()
     {
+        HeaderButton.enabled =
+            true;
+
+        HeaderButton.interactable =
+            true;
+
         avatarImage.sprite =
             LMPAvatar;
 
@@ -201,18 +287,13 @@ public class ChatController : MonoBehaviour
         Subtitle.text =
             "Jornada X";
 
-        // i1 = pin
         i1.SetActive(true);
 
-        // i2 = red dot
         i2.gameObject
             .SetActive(true);
 
         i2.sprite =
             RedDotIcon;
-
-        HeaderButton.interactable =
-            true;
 
         HeaderButton.onClick
             .RemoveAllListeners();
@@ -231,8 +312,7 @@ public class ChatController : MonoBehaviour
         avatarImage.sprite =
             BackIcon;
 
-        // kill header completely
-        HeaderButton.enabled =
+        HeaderButton.interactable =
             false;
 
         HeaderButton.onClick
