@@ -232,7 +232,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -46.316284, y: 243.84}
+  m_AnchoredPosition: {x: -46.316406, y: 243.83984}
   m_SizeDelta: {x: -561.2442, y: -2084.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &19125271
@@ -3181,6 +3181,8 @@ GameObject:
   m_Component:
   - component: {fileID: 307331197}
   - component: {fileID: 307331198}
+  - component: {fileID: 307331200}
+  - component: {fileID: 307331199}
   m_Layer: 0
   m_Name: MoneyPopup
   m_TagString: Untagged
@@ -3217,6 +3219,66 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 307331196}
   m_CullTransparentMesh: 1
+--- !u!114 &307331199
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 307331196}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 0}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &307331200
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 307331196}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4c1b98483becbb44b892920ed794010, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoneyPopupController
+  coin25Button: {fileID: 402317291}
+  coin500Button: {fileID: 596559144}
+  coin1KButton: {fileID: 2082500246}
+  coin2KButton: {fileID: 728169542}
 --- !u!1 &337313298
 GameObject:
   m_ObjectHideFlags: 0
@@ -4296,6 +4358,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2069247658}
+  - {fileID: 1556498110}
   - {fileID: 1138604258}
   - {fileID: 1927832424}
   m_Father: {fileID: 337313299}
@@ -5014,6 +5077,8 @@ GameObject:
   m_Component:
   - component: {fileID: 522448407}
   - component: {fileID: 522448408}
+  - component: {fileID: 522448410}
+  - component: {fileID: 522448409}
   m_Layer: 0
   m_Name: UnlockPopups
   m_TagString: Untagged
@@ -5052,6 +5117,81 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 522448406}
   m_CullTransparentMesh: 1
+--- !u!114 &522448409
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 522448406}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 0}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &522448410
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 522448406}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45eb671c76975894cafef0aca9b10c97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnlockPopupController
+  surprisedBubble: {fileID: 2093479576}
+  misteryBubble: {fileID: 806750771}
+  levelText: {fileID: 1352894432}
+  newBadge: {fileID: 1321432062}
+  newChat: {fileID: 1753535558}
+  newFeature: {fileID: 1553946213}
+  newScreen: {fileID: 1200332145}
+  newMistery: {fileID: 2010951192}
+  badgeImage: {fileID: 569470829}
+  badgeTitleText: {fileID: 1182984815}
+  coinRewardText: {fileID: 882532817}
+  rpRewardText: {fileID: 1025739354}
+  chatCharacterNameText: {fileID: 188467521}
+  featureImage: {fileID: 1197751279}
+  featureNameText: {fileID: 676557354}
+  screenImage: {fileID: 1429554595}
+  screenNameText: {fileID: 898976000}
+  shopSprite: {fileID: 3483158521792860677, guid: c13aa69c455b7e04883303e4574c4aa5, type: 3}
+  roadieSprite: {fileID: -6729115800469364786, guid: 1339808edc557d441be4fadfd135511c, type: 3}
 --- !u!1 &538377887
 GameObject:
   m_ObjectHideFlags: 0
@@ -9058,7 +9198,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 134.27957, y: -27.11235}
+  m_AnchoredPosition: {x: 134.27957, y: -27.112305}
   m_SizeDelta: {x: 131.087, y: 54.2247}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &882532817
@@ -10661,7 +10801,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 329.83875, y: -27.11235}
+  m_AnchoredPosition: {x: 329.83875, y: -27.112305}
   m_SizeDelta: {x: 131.087, y: 54.2247}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1025739354
@@ -11780,6 +11920,7 @@ MonoBehaviour:
     CurrentBadgeId: badge_0
     UnlockedBadges: []
     UnlockedChats: []
+    UnreadChats: []
     UnlockedScreens: []
     PendingNotifications: []
     OwnedCosmetics: []
@@ -12564,7 +12705,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.000030517578, y: -0.000015258789}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1200332147
@@ -13826,7 +13967,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.000030517578, y: -0.000015258789}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1321432064
@@ -15103,7 +15244,8 @@ MonoBehaviour:
   redDotShop: {fileID: 1983025613}
   redDotRoadie: {fileID: 246653817}
   chatContent: {fileID: 1459507006}
-  unlockPopup: {fileID: 1733610211}
+  unlockPopup: {fileID: 522448410}
+  moneyPopup: {fileID: 307331200}
 --- !u!1 &1457491575
 GameObject:
   m_ObjectHideFlags: 0
@@ -16113,7 +16255,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.000030517578, y: -0.000015258789}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1553946215
@@ -16198,6 +16340,51 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1554218338}
   m_CullTransparentMesh: 1
+--- !u!1 &1556498109
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1556498110}
+  - component: {fileID: 1556498111}
+  m_Layer: 0
+  m_Name: ChatService
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1556498110
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1556498109}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 435, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 434998429}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1556498111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1556498109}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b2089625f9d7ac4b92a92208431301c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChatService
+  database: {fileID: 11400000, guid: 096dfbf96ffb6484a859104a0f688286, type: 2}
 --- !u!1 &1556637386
 GameObject:
   m_ObjectHideFlags: 0
@@ -18929,70 +19116,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1731257734}
   m_CullTransparentMesh: 1
---- !u!1 &1733610209
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1733610210}
-  - component: {fileID: 1733610211}
-  m_Layer: 0
-  m_Name: UnlockPopupController
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1733610210
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1733610209}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1758483894}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 540, y: -514.99976}
-  m_SizeDelta: {x: 1000, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1733610211
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1733610209}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45eb671c76975894cafef0aca9b10c97, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UnlockPopupController
-  surprisedBubble: {fileID: 2093479576}
-  misteryBubble: {fileID: 806750771}
-  levelText: {fileID: 1352894432}
-  newBadge: {fileID: 1321432062}
-  newChat: {fileID: 1753535558}
-  newFeature: {fileID: 1553946213}
-  newScreen: {fileID: 1200332145}
-  newMistery: {fileID: 2010951192}
-  badgeImage: {fileID: 569470829}
-  badgeTitleText: {fileID: 1182984815}
-  coinRewardText: {fileID: 882532817}
-  rpRewardText: {fileID: 1025739354}
-  chatCharacterNameText: {fileID: 188467521}
-  featureImage: {fileID: 1197751279}
-  featureNameText: {fileID: 659429296}
-  screenButtonImage: {fileID: 1429554595}
 --- !u!1 &1734222166
 GameObject:
   m_ObjectHideFlags: 0
@@ -19495,7 +19618,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.000030517578, y: -0.000015258789}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1753535560
@@ -19536,7 +19659,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1448124933}
-  - {fileID: 1733610210}
   - {fileID: 887732374}
   - {fileID: 1762511136}
   - {fileID: 159682074}
@@ -21994,7 +22116,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.000030517578, y: -0.000015258789}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2010951194
@@ -22609,7 +22731,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 36.5, y: -27.11235}
+  m_AnchoredPosition: {x: 36.5, y: -27.112305}
   m_SizeDelta: {x: 53, y: 54.2247}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2054333952
@@ -22815,16 +22937,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bef1d6359b8be914eb71ea25aacc2580, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChatController
-  FixedChats: []
-  CurrentChat:
-    ChatId: 
-    DisplayName: 
-    ChatType: 0
-    IsPermanent: 0
-    HasUnreadMessages: 0
-    IsUnlocked: 0
   CurrentState: 0
-  HeaderButton: {fileID: 0}
+  HeaderButton: {fileID: 1138604261}
   Avatar: {fileID: 1587311264}
   Title: {fileID: 178453015}
   Subtitle: {fileID: 1065707713}
@@ -23423,7 +23537,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 99.19638, y: 586.1024}
+  m_AnchoredPosition: {x: 99.19629, y: 586.10254}
   m_SizeDelta: {x: -472.8514, y: -2034.8041}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2129676710
@@ -23721,7 +23835,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8510426732620639727, guid: ec6943a49b33d7645a1ae6c45a9c0e7c, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 303.75
+      value: 329.2309
       objectReference: {fileID: 0}
     - target: {fileID: 8510426732620639727, guid: ec6943a49b33d7645a1ae6c45a9c0e7c, type: 3}
       propertyPath: m_SizeDelta.y
@@ -23729,7 +23843,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8510426732620639727, guid: ec6943a49b33d7645a1ae6c45a9c0e7c, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 73.377
+      value: 90.969986
       objectReference: {fileID: 0}
     - target: {fileID: 8510426732620639727, guid: ec6943a49b33d7645a1ae6c45a9c0e7c, type: 3}
       propertyPath: m_AnchoredPosition.y

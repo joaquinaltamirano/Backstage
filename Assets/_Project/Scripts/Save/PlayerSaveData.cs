@@ -11,7 +11,8 @@ public class PlayerSaveData
     public string CurrentBadgeId;
 
     public List<string> UnlockedBadges;
-    public List<string> UnlockedChats;
+    public List<string> UnlockedChats = new();
+    public List<string> UnreadChats = new();
     public List<string> UnlockedScreens;
     public List<string> PendingNotifications;
 

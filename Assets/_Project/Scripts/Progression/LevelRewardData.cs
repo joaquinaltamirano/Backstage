@@ -1,13 +1,16 @@
-using System;
+using System.Collections.Generic;
+using UnityEngine;
 
-[Serializable]
+[System.Serializable]
 public class LevelRewardData
 {
-    public int level;
+    public int
+        level;
 
-    public int xpRequired;
+    public int
+        xpRequired;
 
-    public UnlockType unlockType;
-
-    public string unlockId;
+    public List<UnlockReward>
+        rewards =
+            new();
 }

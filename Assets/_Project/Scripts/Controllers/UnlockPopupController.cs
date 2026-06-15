@@ -3,70 +3,121 @@ using UnityEngine.UI;
 using TMPro;
 using System.Linq;
 
-public class UnlockPopupController : MonoBehaviour
+public class UnlockPopupController
+    : MonoBehaviour
 {
     private bool canClose;
 
     [Header("Bubbles")]
-    [SerializeField] private GameObject surprisedBubble;
-    [SerializeField] private GameObject misteryBubble;
+    [SerializeField]
+    private GameObject
+        surprisedBubble;
+
+    [SerializeField]
+    private GameObject
+        misteryBubble;
 
     [Header("Level")]
-    [SerializeField] private TMP_Text levelText;
+    [SerializeField]
+    private TMP_Text
+        levelText;
 
     [Header("Content Variants")]
-    [SerializeField] private GameObject newBadge;
-    [SerializeField] private GameObject newChat;
-    [SerializeField] private GameObject newFeature;
-    [SerializeField] private GameObject newScreen;
-    [SerializeField] private GameObject newMistery;
+    [SerializeField]
+    private GameObject
+        newBadge;
+
+    [SerializeField]
+    private GameObject
+        newChat;
+
+    [SerializeField]
+    private GameObject
+        newFeature;
+
+    [SerializeField]
+    private GameObject
+        newScreen;
+
+    [SerializeField]
+    private GameObject
+        newMistery;
 
     [Header("Badge")]
-    [SerializeField] private Image badgeImage;
-    [SerializeField] private TMP_Text badgeTitleText;
-    [SerializeField] private TMP_Text coinRewardText;
-    [SerializeField] private TMP_Text rpRewardText;
+    [SerializeField]
+    private Image
+        badgeImage;
+
+    [SerializeField]
+    private TMP_Text
+        badgeTitleText;
+
+    [SerializeField]
+    private TMP_Text
+        coinRewardText;
+
+    [SerializeField]
+    private TMP_Text
+        rpRewardText;
 
     [Header("Chat")]
-    [SerializeField] private TMP_Text chatCharacterNameText;
+    [SerializeField]
+    private TMP_Text
+        chatCharacterNameText;
 
     [Header("Feature")]
-    [SerializeField] private Image featureImage;
-    [SerializeField] private TMP_Text featureNameText;
+    [SerializeField]
+    private Image
+        featureImage;
+
+    [SerializeField]
+    private TMP_Text
+        featureNameText;
 
     [Header("Screen")]
     [SerializeField]
-    private Image screenImage;
+    private Image
+        screenImage;
 
     [SerializeField]
-    private TMP_Text screenNameText;
+    private TMP_Text
+        screenNameText;
 
     [SerializeField]
-    private Sprite shopSprite;
+    private Sprite
+        shopSprite;
 
     [SerializeField]
-    private Sprite roadieSprite;
-
-    private Button backgroundButton;
+    private Sprite
+        roadieSprite;
 
     private void Start()
     {
-        ClosePopup();
-        Button rootButton =
-    GetComponent<Button>();
+        gameObject
+            .SetActive(false);
 
-        rootButton.onClick
-            .AddListener(ClosePopup);
+        Button rootButton =
+            GetComponent<Button>();
+
+        rootButton
+            .onClick
+            .AddListener(
+                ClosePopup
+            );
     }
 
     public void OpenPopup()
     {
-        gameObject.SetActive(true);
+        gameObject
+            .SetActive(true);
 
-        canClose = false;
+        canClose =
+            false;
 
         Invoke(
-            nameof(EnableClose),
+            nameof(
+                EnableClose
+            ),
             0.1f
         );
 
@@ -78,7 +129,8 @@ public class UnlockPopupController : MonoBehaviour
         if (!canClose)
             return;
 
-        gameObject.SetActive(false);
+        gameObject
+            .SetActive(false);
     }
 
     private void RefreshContent()
@@ -86,70 +138,136 @@ public class UnlockPopupController : MonoBehaviour
         HideAll();
 
         PlayerSaveData save =
-            SaveManager.Instance.CurrentSave;
+            SaveManager
+            .Instance
+            .CurrentSave;
 
         int nextLevel =
             save.Level + 1;
 
-        LevelRewardData reward =
-            ProgressionManager.Instance
-            .GetLevelData(nextLevel);
+        LevelRewardData level =
+            ProgressionManager
+            .Instance
+            .GetLevelData(
+                nextLevel
+            );
 
-        if (reward == null)
+        if (level == null)
         {
-            ShowMystery(nextLevel);
+            ShowMystery(
+                nextLevel
+            );
+
             return;
         }
 
         levelText.text =
-            "Nivel " + nextLevel;
+            "Nivel "
+            + nextLevel;
 
-        switch (reward.unlockType)
+        UnlockReward reward =
+            level
+            .rewards
+            .FirstOrDefault(
+                r =>
+                r.showPopup
+            );
+
+        if (reward == null)
+        {
+            ShowMystery(
+                nextLevel
+            );
+
+            return;
+        }
+
+        switch (
+            reward.unlockType
+        )
         {
             case UnlockType.Badge:
-                ShowBadge(reward);
+
+                ShowBadge(
+                    reward
+                );
+
                 break;
 
             case UnlockType.Chat:
-                ShowChat(reward);
+
+                ShowChat(
+                    reward
+                );
+
                 break;
 
             case UnlockType.Feature:
-                ShowFeature(reward);
+
+                ShowFeature(
+                    reward
+                );
+
                 break;
 
             case UnlockType.Screen:
-                ShowScreen(reward);
+
+                ShowScreen(
+                    reward
+                );
+
                 break;
 
             case UnlockType.Mystery:
-                ShowMystery(nextLevel);
+
+                ShowMystery(
+                    nextLevel
+                );
+
                 break;
         }
     }
 
     private void HideAll()
     {
-        surprisedBubble.SetActive(false);
-        misteryBubble.SetActive(false);
+        surprisedBubble
+            .SetActive(false);
 
-        newBadge.SetActive(false);
-        newChat.SetActive(false);
-        newFeature.SetActive(false);
-        newScreen.SetActive(false);
-        newMistery.SetActive(false);
+        misteryBubble
+            .SetActive(false);
+
+        newBadge
+            .SetActive(false);
+
+        newChat
+            .SetActive(false);
+
+        newFeature
+            .SetActive(false);
+
+        newScreen
+            .SetActive(false);
+
+        newMistery
+            .SetActive(false);
     }
 
     private void ShowBadge(
-        LevelRewardData reward
+        UnlockReward reward
     )
     {
-        surprisedBubble.SetActive(true);
-        newBadge.SetActive(true);
+        surprisedBubble
+            .SetActive(true);
+
+        newBadge
+            .SetActive(true);
 
         BadgeData badge =
-            ProgressionManager.Instance
-            .GetBadge(reward.unlockId);
+            ProgressionManager
+            .Instance
+            .GetBadge(
+                reward.unlockId
+            );
 
         if (badge == null)
             return;
@@ -161,60 +279,81 @@ public class UnlockPopupController : MonoBehaviour
             badge.badgeTitle;
 
         coinRewardText.text =
-            "+" + badge.coinReward;
+            "+"
+            + badge.coinReward;
 
         rpRewardText.text =
-            "+" + badge.roadiePointsReward;
+            "+"
+            + badge
+            .roadiePointsReward;
     }
 
     private void ShowChat(
-        LevelRewardData reward
+        UnlockReward reward
     )
     {
-        surprisedBubble.SetActive(true);
-        newChat.SetActive(true);
+        surprisedBubble
+            .SetActive(true);
 
-        chatCharacterNameText.text =
-            reward.unlockId;
+        newChat
+            .SetActive(true);
+
+        chatCharacterNameText
+            .text =
+            reward
+            .unlockId;
     }
 
     private void ShowFeature(
-        LevelRewardData reward
+        UnlockReward reward
     )
     {
-        surprisedBubble.SetActive(true);
-        newFeature.SetActive(true);
+        surprisedBubble
+            .SetActive(true);
 
-        featureNameText.text =
-            reward.unlockId;
+        newFeature
+            .SetActive(true);
+
+        featureNameText
+            .text =
+            reward
+            .unlockId;
     }
 
     private void ShowScreen(
-    LevelRewardData reward
-)
+        UnlockReward reward
+    )
     {
-        surprisedBubble.SetActive(true);
+        surprisedBubble
+            .SetActive(true);
 
-        newScreen.SetActive(true);
+        newScreen
+            .SetActive(true);
 
-        switch (reward.unlockId)
+        switch (
+            reward.unlockId
+        )
         {
             case "shop":
 
-                screenImage.sprite =
+                screenImage
+                    .sprite =
                     shopSprite;
 
-                screenNameText.text =
+                screenNameText
+                    .text =
                     "TIENDA";
 
                 break;
 
             case "roadie":
 
-                screenImage.sprite =
+                screenImage
+                    .sprite =
                     roadieSprite;
 
-                screenNameText.text =
+                screenNameText
+                    .text =
                     "ROADIE";
 
                 break;
@@ -225,15 +364,20 @@ public class UnlockPopupController : MonoBehaviour
         int level
     )
     {
-        misteryBubble.SetActive(true);
-        newMistery.SetActive(true);
+        misteryBubble
+            .SetActive(true);
+
+        newMistery
+            .SetActive(true);
 
         levelText.text =
-            "Nivel " + level;
+            "Nivel "
+            + level;
     }
 
     private void EnableClose()
     {
-        canClose = true;
+        canClose =
+            true;
     }
 }

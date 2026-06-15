@@ -375,6 +375,7 @@ GameObject:
   - component: {fileID: 38698973955150902}
   - component: {fileID: 4917322786641263221}
   - component: {fileID: 5113791596952809904}
+  - component: {fileID: 935329252609520110}
   m_Layer: 0
   m_Name: Chat_Button
   m_TagString: Untagged
@@ -517,6 +518,19 @@ MonoBehaviour:
   NameText: {fileID: 299692494859179117}
   SubtitleText: {fileID: 7922079298992657846}
   i1: {fileID: 291618550982034592}
+  canvasGroup: {fileID: 935329252609520110}
+--- !u!225 &935329252609520110
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7964811423242512152}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &8327883662374478966
 GameObject:
   m_ObjectHideFlags: 0

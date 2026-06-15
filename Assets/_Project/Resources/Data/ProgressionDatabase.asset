@@ -15,12 +15,25 @@ MonoBehaviour:
   levelRewards:
   - level: 1
     xpRequired: 50
-    unlockType: 0
-    unlockId: badge_1
+    rewards:
+    - unlockType: 0
+      unlockId: badge_1
+      showPopup: 1
+    - unlockType: 1
+      unlockId: boss
+      showPopup: 0
   - level: 2
     xpRequired: 100
-    unlockType: 2
-    unlockId: shop
+    rewards:
+    - unlockType: 1
+      unlockId: jesse
+      showPopup: 1
+  - level: 3
+    xpRequired: 150
+    rewards:
+    - unlockType: 1
+      unlockId: mom
+      showPopup: 1
   badges:
   - badgeId: badge_1
     badgeTitle: Just A Roadie

@@ -41,50 +41,96 @@ public class ProgressionManager : MonoBehaviour
         SaveManager.Instance.SaveGame();
     }
 
-    private void LevelUp(LevelRewardData reward)
+    private void LevelUp(
+    LevelRewardData reward
+)
     {
-        PlayerSaveData save = SaveManager.Instance.CurrentSave;
+        PlayerSaveData save =
+            SaveManager
+            .Instance
+            .CurrentSave;
 
         save.Level++;
 
-        ProcessUnlock(reward);
+        foreach (
+            UnlockReward unlock
+            in reward.rewards
+        )
+        {
+            ProcessUnlock(
+                unlock
+            );
+        }
 
-        Debug.Log($"LEVEL UP! New Level: {save.Level}");
+        Debug.Log(
+            $"LEVEL UP! " +
+            $"New Level: " +
+            save.Level
+        );
     }
 
-    private void ProcessUnlock(LevelRewardData reward)
+    private void ProcessUnlock(
+    UnlockReward reward
+)
     {
-        PlayerSaveData save = SaveManager.Instance.CurrentSave;
+        PlayerSaveData save =
+            SaveManager
+            .Instance
+            .CurrentSave;
 
-        switch (reward.unlockType)
+        switch (
+            reward.unlockType
+        )
         {
             case UnlockType.Badge:
-                UnlockBadge(reward.unlockId);
+
+                UnlockBadge(
+                    reward.unlockId
+                );
+
                 break;
 
             case UnlockType.Chat:
-                save.UnlockedChats.Add(reward.unlockId);
+
+                ChatService
+                    .Instance
+                    .UnlockChat(
+                        reward.unlockId
+                    );
+
                 break;
 
             case UnlockType.Screen:
 
-                if (!save.UnlockedScreens
-                    .Contains(reward.unlockId))
+                if (
+                    !save
+                    .UnlockedScreens
+                    .Contains(
+                        reward.unlockId
+                    )
+                )
                 {
-                    save.UnlockedScreens
-                        .Add(reward.unlockId);
+                    save
+                        .UnlockedScreens
+                        .Add(
+                            reward.unlockId
+                        );
                 }
 
-                if (!save.PendingNotifications
-    .Contains(reward.unlockId))
+                if (
+                    !save
+                    .PendingNotifications
+                    .Contains(
+                        reward.unlockId
+                    )
+                )
                 {
-                    save.PendingNotifications
-                        .Add(reward.unlockId);
+                    save
+                    .PendingNotifications
+                    .Add(
+                        reward.unlockId
+                    );
                 }
-
-                Debug.Log(
-                    $"Screen unlocked: {reward.unlockId}"
-                );
 
                 break;
         }
@@ -139,4 +185,6 @@ public class ProgressionManager : MonoBehaviour
                 b => b.badgeId == badgeId
             );
     }
+
+
 }

@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21839fcd1d08bb842bcfdcbafede624e, type: 3}
+  m_Name: ChatDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::ChatDatabase
+  Chats:
+  - {fileID: 11400000, guid: dd92d87f47738404ab21f5404c0b23df, type: 2}
+  - {fileID: 11400000, guid: c81eaf0c90a604b438767f3948ea35e9, type: 2}
+  - {fileID: 11400000, guid: f1596288103b2c445b16df7c4ba7d706, type: 2}

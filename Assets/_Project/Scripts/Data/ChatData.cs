@@ -1,6 +1,3 @@
-using UnityEngine;
-
-[System.Serializable]
 public class ChatData
 {
     public string ChatId;
@@ -11,7 +8,7 @@ public class ChatData
 
     public bool IsPermanent;
 
-    public bool HasUnreadMessages;
-
     public bool IsUnlocked;
+
+    public bool HasUnreadMessages;
 }

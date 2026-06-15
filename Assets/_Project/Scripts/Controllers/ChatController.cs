@@ -67,55 +67,24 @@ public class ChatController : MonoBehaviour
 
     private void Start()
     {
-        LoadChats();
-
-        OpenOutState();
+        RefreshChats();
     }
 
-    private void LoadChats()
+    public void RefreshChats()
     {
-        FixedChats.Clear();
+        if (
+            ChatService
+            .Instance
+            == null
+        )
+            return;
 
-        FixedChats.Add(new ChatData()
-        {
-            ChatId = "BOSS",
-            DisplayName = "Jefe",
-            ChatType = ChatType.Boss,
-            IsPermanent = true,
-            IsUnlocked = true,
-            HasUnreadMessages = true
-        });
+        FixedChats =
+            ChatService
+            .Instance
+            .GetChats();
 
-        FixedChats.Add(new ChatData()
-        {
-            ChatId = "MOM",
-            DisplayName = "Mamá",
-            ChatType = ChatType.Mom,
-            IsPermanent = true,
-            IsUnlocked = true,
-            HasUnreadMessages = false
-        });
-
-        FixedChats.Add(new ChatData()
-        {
-            ChatId = "JESSE",
-            DisplayName = "Jesse",
-            ChatType = ChatType.Jesse,
-            IsPermanent = true,
-            IsUnlocked = true,
-            HasUnreadMessages = true
-        });
-
-        // Eventual test
-        FixedChats.Add(new ChatData()
-        {
-            ChatId = "CARALOCO",
-            DisplayName = "Caraloco",
-            ChatType = ChatType.Caraloco,
-            IsPermanent = false,
-            IsUnlocked = true,
-            HasUnreadMessages = true
-        });
+        OpenOutState();
     }
 
     public void OpenWorkChat()
@@ -128,13 +97,21 @@ public class ChatController : MonoBehaviour
         );
     }
 
-    public void OpenChat(ChatData chat)
+    public void OpenChat(
+    ChatData chat
+)
     {
-        CurrentChat = chat;
-        lastOpenedChat = chat;
+        CurrentChat =
+            chat;
 
-        chat.HasUnreadMessages =
-            false;
+        lastOpenedChat =
+            chat;
+
+        ChatService
+            .Instance
+            .MarkAsRead(
+                chat.ChatId
+            );
 
         OpenInState();
     }
@@ -168,11 +145,17 @@ public class ChatController : MonoBehaviour
         SetupWorkHeader();
 
         foreach (
-            ChatData chat
-            in FixedChats
-        )
+    ChatData chat
+    in FixedChats
+)
         {
-            if (!chat.IsUnlocked)
+            bool shouldShow =
+                chat.IsUnlocked
+                ||
+                chat.ChatId
+                == "boss";
+
+            if (!shouldShow)
                 continue;
 
             GameObject button =

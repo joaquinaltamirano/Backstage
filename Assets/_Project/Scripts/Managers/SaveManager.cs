@@ -31,6 +31,7 @@ public class SaveManager : MonoBehaviour
             {
                 LoadGame();
             }
+            ChatService.Instance?.Initialize();
         }
         else
         {
