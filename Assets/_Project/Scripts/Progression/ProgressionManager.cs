@@ -1,51 +1,115 @@
 using UnityEngine;
 using System.Linq;
 
-public class ProgressionManager : MonoBehaviour
+public class ProgressionManager
+    : MonoBehaviour
 {
-    public static ProgressionManager Instance;
+    public static
+        ProgressionManager
+        Instance;
 
-    private ProgressionDatabase database;
+    private
+        ProgressionDatabase
+        database;
+
+    private
+        FeatureDatabase
+        featureDatabase;
+
+    private
+        ScreenDatabase
+        screenDatabase;
 
     private void Awake()
     {
-        if (Instance == null)
+        if (
+            Instance == null
+        )
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
+
+            DontDestroyOnLoad(
+                gameObject
+            );
         }
         else
         {
-            Destroy(gameObject);
+            Destroy(
+                gameObject
+            );
+
             return;
         }
 
-        database = Resources.Load<ProgressionDatabase>("Data/ProgressionDatabase");
+        database =
+            Resources.Load
+            <ProgressionDatabase>(
+                "Data/ProgressionDatabase"
+            );
+
+        featureDatabase =
+            Resources.Load
+            <FeatureDatabase>(
+                "Data/FeatureDatabase"
+            );
+
+        screenDatabase =
+            Resources.Load
+            <ScreenDatabase>(
+                "Data/ScreenDatabase"
+            );
     }
 
     public void ProcessRunRewards()
     {
-        PlayerSaveData save = SaveManager.Instance.CurrentSave;
-        PerformanceResultData result = GameManager.Instance.CurrentRunResult;
+        PlayerSaveData save =
+            SaveManager
+            .Instance
+            .CurrentSave;
 
-        save.XP += result.XPReward;
-        save.Coins += result.CoinReward;
+        PerformanceResultData
+            result =
+            GameManager
+            .Instance
+            .CurrentRunResult;
 
-        LevelRewardData nextLevel = GetLevelData(save.Level + 1);
+        save.XP +=
+            result.XPReward;
 
-        if (nextLevel != null && save.XP >= nextLevel.xpRequired)
+        save.Coins +=
+            result.CoinReward;
+
+        LevelRewardData
+            nextLevel =
+            GetLevelData(
+                save.Level + 1
+            );
+
+        if (
+            nextLevel != null
+            &&
+            save.XP >=
+            nextLevel
+            .xpRequired
+        )
         {
-            LevelUp(nextLevel);
+            LevelUp(
+                nextLevel
+            );
         }
 
-        SaveManager.Instance.SaveGame();
+        SaveManager
+            .Instance
+            .SaveGame();
     }
 
     private void LevelUp(
-    LevelRewardData reward
-)
+        LevelRewardData
+        reward
+    )
     {
-        PlayerSaveData save =
+        PlayerSaveData
+            save =
             SaveManager
             .Instance
             .CurrentSave;
@@ -53,7 +117,8 @@ public class ProgressionManager : MonoBehaviour
         save.Level++;
 
         foreach (
-            UnlockReward unlock
+            UnlockReward
+            unlock
             in reward.rewards
         )
         {
@@ -70,10 +135,12 @@ public class ProgressionManager : MonoBehaviour
     }
 
     private void ProcessUnlock(
-    UnlockReward reward
-)
+        UnlockReward
+        reward
+    )
     {
-        PlayerSaveData save =
+        PlayerSaveData
+            save =
             SaveManager
             .Instance
             .CurrentSave;
@@ -100,91 +167,261 @@ public class ProgressionManager : MonoBehaviour
 
                 break;
 
+            case UnlockType.Feature:
+
+                UnlockFeature(
+                    reward.unlockId
+                );
+
+                break;
+
             case UnlockType.Screen:
 
-                if (
-                    !save
-                    .UnlockedScreens
-                    .Contains(
-                        reward.unlockId
-                    )
-                )
-                {
-                    save
-                        .UnlockedScreens
-                        .Add(
-                            reward.unlockId
-                        );
-                }
-
-                if (
-                    !save
-                    .PendingNotifications
-                    .Contains(
-                        reward.unlockId
-                    )
-                )
-                {
-                    save
-                    .PendingNotifications
-                    .Add(
-                        reward.unlockId
-                    );
-                }
+                UnlockScreen(
+                    reward.unlockId
+                );
 
                 break;
         }
     }
 
-    private void UnlockBadge(string badgeId)
+    private void UnlockBadge(
+        string badgeId
+    )
     {
-        PlayerSaveData save = SaveManager.Instance.CurrentSave;
+        PlayerSaveData
+            save =
+            SaveManager
+            .Instance
+            .CurrentSave;
 
-        BadgeData badge = database.badges
-            .FirstOrDefault(b => b.badgeId == badgeId);
+        BadgeData badge =
+            database
+            .badges
+            .FirstOrDefault(
+                b =>
+                b.badgeId
+                == badgeId
+            );
 
-        if (badge == null)
+        if (
+            badge == null
+        )
         {
-            Debug.LogError($"Badge {badgeId} not found.");
+            Debug.LogError(
+                $"Badge " +
+                $"{badgeId} " +
+                $"not found."
+            );
+
             return;
         }
 
-        save.CurrentBadgeId = badge.badgeId;
+        save.CurrentBadgeId =
+            badge.badgeId;
 
-        if (!save.UnlockedBadges.Contains(badge.badgeId))
+        if (
+            !save
+            .UnlockedBadges
+            .Contains(
+                badge.badgeId
+            )
+        )
         {
-            save.UnlockedBadges.Add(badge.badgeId);
+            save
+                .UnlockedBadges
+                .Add(
+                    badge.badgeId
+                );
         }
 
-        save.Coins += badge.coinReward;
-        save.RoadiePoints += badge.roadiePointsReward;
+        save.Coins +=
+            badge
+            .coinReward;
 
-        Debug.Log($"Unlocked Badge: {badge.badgeTitle}");
+        save.RoadiePoints +=
+            badge
+            .roadiePointsReward;
+
+        // Red dot roadie
+        if (
+            save
+            .UnlockedScreens
+            .Contains(
+                "roadie"
+            )
+        )
+        {
+            if (
+                !save
+                .PendingNotifications
+                .Contains(
+                    "roadie"
+                )
+            )
+            {
+                save
+                    .PendingNotifications
+                    .Add(
+                        "roadie"
+                    );
+            }
+        }
+
+        Debug.Log(
+            $"Unlocked Badge: " +
+            badge.badgeTitle
+        );
     }
 
-    public LevelRewardData GetLevelData(int level)
+    private void UnlockFeature(
+        string featureId
+    )
     {
-        return database.levelRewards
-            .FirstOrDefault(l => l.level == level);
+        PlayerSaveData
+            save =
+            SaveManager
+            .Instance
+            .CurrentSave;
+
+        if (
+            !save
+            .PendingNotifications
+            .Contains(
+                "shop"
+            )
+        )
+        {
+            save
+                .PendingNotifications
+                .Add(
+                    "shop"
+                );
+        }
+
+        Debug.Log(
+            $"Feature unlocked: " +
+            featureId
+        );
     }
 
-    public BadgeData GetCurrentBadge()
+    private void UnlockScreen(
+        string screenId
+    )
     {
-        string badgeId = SaveManager.Instance.CurrentSave.CurrentBadgeId;
+        PlayerSaveData
+            save =
+            SaveManager
+            .Instance
+            .CurrentSave;
 
-        return database.badges
-            .FirstOrDefault(b => b.badgeId == badgeId);
+        if (
+            !save
+            .UnlockedScreens
+            .Contains(
+                screenId
+            )
+        )
+        {
+            save
+                .UnlockedScreens
+                .Add(
+                    screenId
+                );
+        }
+
+        if (
+            !save
+            .PendingNotifications
+            .Contains(
+                screenId
+            )
+        )
+        {
+            save
+                .PendingNotifications
+                .Add(
+                    screenId
+                );
+        }
+
+        Debug.Log(
+            $"Screen unlocked: " +
+            screenId
+        );
     }
 
-    public BadgeData GetBadge(
-    string badgeId
-)
+    public LevelRewardData
+        GetLevelData(
+        int level
+    )
     {
-        return database.badges
+        return database
+            .levelRewards
             .FirstOrDefault(
-                b => b.badgeId == badgeId
+                l =>
+                l.level
+                == level
             );
     }
 
+    public BadgeData
+        GetCurrentBadge()
+    {
+        string badgeId =
+            SaveManager
+            .Instance
+            .CurrentSave
+            .CurrentBadgeId;
 
+        return database
+            .badges
+            .FirstOrDefault(
+                b =>
+                b.badgeId
+                == badgeId
+            );
+    }
+
+    public BadgeData
+        GetBadge(
+        string badgeId
+    )
+    {
+        return database
+            .badges
+            .FirstOrDefault(
+                b =>
+                b.badgeId
+                == badgeId
+            );
+    }
+
+    public FeatureDefinition
+        GetFeature(
+        string featureId
+    )
+    {
+        return featureDatabase
+            .Features
+            .FirstOrDefault(
+                f =>
+                f.FeatureId
+                == featureId
+            );
+    }
+
+    public ScreenDefinition
+        GetScreen(
+        string screenId
+    )
+    {
+        return screenDatabase
+            .Screens
+            .FirstOrDefault(
+                s =>
+                s.ScreenId
+                == screenId
+            );
+    }
 }

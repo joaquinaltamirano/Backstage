@@ -380,7 +380,7 @@ public class ChatController : MonoBehaviour
         }
     }
 
-    private Sprite GetAvatar(
+    public Sprite GetAvatar(
         ChatType chatType
     )
     {

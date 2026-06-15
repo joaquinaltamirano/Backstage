@@ -213,4 +213,19 @@ public class ChatService
             .Instance
             .SaveGame();
     }
+
+    public ChatDefinition
+    GetDefinition(
+        string chatId
+    )
+    {
+        return database
+            .Chats
+            .Find(
+                c =>
+                c.ChatId
+                ==
+                chatId
+            );
+    }
 }

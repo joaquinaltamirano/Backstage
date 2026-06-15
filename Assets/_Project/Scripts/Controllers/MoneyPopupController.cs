@@ -6,54 +6,85 @@ public class MoneyPopupController
 {
     private bool canClose;
 
+    [Header("Background")]
+    [SerializeField]
+    private Button
+        backgroundButton;
+
     [Header("Buttons")]
     [SerializeField]
-    private Button coin25Button;
+    private Button
+        coin25Button;
 
     [SerializeField]
-    private Button coin500Button;
+    private Button
+        coin500Button;
 
     [SerializeField]
-    private Button coin1KButton;
+    private Button
+        coin1KButton;
 
     [SerializeField]
-    private Button coin2KButton;
+    private Button
+        coin2KButton;
+
+    private void Awake()
+    {
+        gameObject
+            .SetActive(false);
+    }
 
     private void Start()
     {
-        Button rootButton =
-            GetComponent<Button>();
+        backgroundButton
+            .onClick
+            .AddListener(
+                ClosePopup
+            );
 
-        rootButton.onClick
-            .AddListener(ClosePopup);
+        coin25Button
+            .onClick
+            .AddListener(
+                () =>
+                AddCoins(25)
+            );
 
-        coin25Button.onClick
-            .AddListener(() =>
-                AddCoins(25));
+        coin500Button
+            .onClick
+            .AddListener(
+                () =>
+                AddCoins(500)
+            );
 
-        coin500Button.onClick
-            .AddListener(() =>
-                AddCoins(500));
+        coin1KButton
+            .onClick
+            .AddListener(
+                () =>
+                AddCoins(1000)
+            );
 
-        coin1KButton.onClick
-            .AddListener(() =>
-                AddCoins(1000));
-
-        coin2KButton.onClick
-            .AddListener(() =>
-                AddCoins(2000));
-
-        ClosePopup();
+        coin2KButton
+            .onClick
+            .AddListener(
+                () =>
+                AddCoins(2000)
+            );
     }
 
     public void OpenPopup()
     {
-        gameObject.SetActive(true);
+        gameObject
+            .SetActive(true);
 
-        canClose = false;
+        canClose =
+            false;
+
+        CancelInvoke();
 
         Invoke(
-            nameof(EnableClose),
+            nameof(
+                EnableClose
+            ),
             0.1f
         );
     }
@@ -63,7 +94,8 @@ public class MoneyPopupController
         if (!canClose)
             return;
 
-        gameObject.SetActive(false);
+        gameObject
+            .SetActive(false);
     }
 
     private void AddCoins(
@@ -71,21 +103,25 @@ public class MoneyPopupController
     )
     {
         PlayerSaveData save =
-            SaveManager.Instance
+            SaveManager
+            .Instance
             .CurrentSave;
 
-        save.Coins += amount;
+        save.Coins +=
+            amount;
 
-        SaveManager.Instance
+        SaveManager
+            .Instance
             .SaveGame();
 
         SuiteController suite =
             FindFirstObjectByType
-                <SuiteController>();
+            <SuiteController>();
 
         if (suite != null)
         {
-            suite.RefreshSuite();
+            suite
+                .RefreshSuite();
         }
 
         Debug.Log(
@@ -95,6 +131,7 @@ public class MoneyPopupController
 
     private void EnableClose()
     {
-        canClose = true;
+        canClose =
+            true;
     }
 }

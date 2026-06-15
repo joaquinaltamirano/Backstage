@@ -8,6 +8,11 @@ public class UnlockPopupController
 {
     private bool canClose;
 
+    [Header("Background")]
+    [SerializeField]
+    private Button
+        backgroundButton;
+
     [Header("Bubbles")]
     [SerializeField]
     private GameObject
@@ -62,8 +67,16 @@ public class UnlockPopupController
 
     [Header("Chat")]
     [SerializeField]
+    private Image
+        chatAvatarImage;
+
+    [SerializeField]
     private TMP_Text
         chatCharacterNameText;
+
+    [SerializeField]
+    private TMP_Text
+    chatUnlockText;
 
     [Header("Feature")]
     [SerializeField]
@@ -73,6 +86,10 @@ public class UnlockPopupController
     [SerializeField]
     private TMP_Text
         featureNameText;
+
+    [SerializeField]
+    private TMP_Text
+    featureUnlockText;
 
     [Header("Screen")]
     [SerializeField]
@@ -84,6 +101,10 @@ public class UnlockPopupController
         screenNameText;
 
     [SerializeField]
+    private TMP_Text
+    screenUnlockText;
+
+    [SerializeField]
     private Sprite
         shopSprite;
 
@@ -91,15 +112,15 @@ public class UnlockPopupController
     private Sprite
         roadieSprite;
 
-    private void Start()
+    private void Awake()
     {
         gameObject
             .SetActive(false);
+    }
 
-        Button rootButton =
-            GetComponent<Button>();
-
-        rootButton
+    private void Start()
+    {
+        backgroundButton
             .onClick
             .AddListener(
                 ClosePopup
@@ -113,6 +134,8 @@ public class UnlockPopupController
 
         canClose =
             false;
+
+        CancelInvoke();
 
         Invoke(
             nameof(
@@ -250,6 +273,23 @@ public class UnlockPopupController
 
         newMistery
             .SetActive(false);
+
+        featureNameText.text = "";
+
+        screenNameText.text =
+            "";
+
+        chatCharacterNameText.text =
+            "";
+
+        featureUnlockText.text =
+            "NUEVA FEATURE!";
+
+        screenUnlockText.text =
+            "NUEVA PANTALLA!";
+
+        chatUnlockText.text =
+            "NUEVO CHAT!";
     }
 
     private void ShowBadge(
@@ -289,8 +329,8 @@ public class UnlockPopupController
     }
 
     private void ShowChat(
-        UnlockReward reward
-    )
+    UnlockReward reward
+)
     {
         surprisedBubble
             .SetActive(true);
@@ -298,15 +338,36 @@ public class UnlockPopupController
         newChat
             .SetActive(true);
 
+        ChatDefinition
+            chat =
+            ChatService
+            .Instance
+            .GetDefinition(
+                reward.unlockId
+            );
+
+        if (chat == null)
+            return;
+
         chatCharacterNameText
             .text =
-            reward
-            .unlockId;
+            chat.DisplayName;
+
+        chatAvatarImage
+            .sprite =
+            ChatController
+            .Instance
+            .GetAvatar(
+                chat.ChatType
+            );
+
+        chatUnlockText.text =
+            "NUEVO CHAT!";
     }
 
     private void ShowFeature(
-        UnlockReward reward
-    )
+    UnlockReward reward
+)
     {
         surprisedBubble
             .SetActive(true);
@@ -314,15 +375,36 @@ public class UnlockPopupController
         newFeature
             .SetActive(true);
 
+        FeatureDefinition
+            feature =
+            ProgressionManager
+            .Instance
+            .GetFeature(
+                reward.unlockId
+            );
+
+        if (feature == null)
+        {
+            Debug.LogError(
+                $"Feature not found: " +
+                reward.unlockId
+            );
+
+            return;
+        }
+
         featureNameText
             .text =
-            reward
-            .unlockId;
+            feature.DisplayName;
+
+        featureImage
+            .sprite =
+            feature.Icon;
     }
 
     private void ShowScreen(
-        UnlockReward reward
-    )
+    UnlockReward reward
+)
     {
         surprisedBubble
             .SetActive(true);
@@ -330,34 +412,25 @@ public class UnlockPopupController
         newScreen
             .SetActive(true);
 
-        switch (
-            reward.unlockId
-        )
-        {
-            case "shop":
+        ScreenDefinition
+            screen =
+            ProgressionManager
+            .Instance
+            .GetScreen(
+                reward.unlockId
+            );
 
-                screenImage
-                    .sprite =
-                    shopSprite;
+        if (screen == null)
+            return;
 
-                screenNameText
-                    .text =
-                    "TIENDA";
+        screenNameText.text =
+            screen.DisplayName;
 
-                break;
+        screenImage.sprite =
+            screen.Icon;
 
-            case "roadie":
-
-                screenImage
-                    .sprite =
-                    roadieSprite;
-
-                screenNameText
-                    .text =
-                    "ROADIE";
-
-                break;
-        }
+        screenUnlockText.text =
+            "NUEVA PANTALLA!";
     }
 
     private void ShowMystery(

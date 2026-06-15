@@ -31,12 +31,52 @@ MonoBehaviour:
   - level: 3
     xpRequired: 150
     rewards:
+    - unlockType: 2
+      unlockId: shop
+      showPopup: 1
+  - level: 4
+    xpRequired: 200
+    rewards:
+    - unlockType: 0
+      unlockId: badge_2
+      showPopup: 1
+  - level: 5
+    xpRequired: 250
+    rewards:
+    - unlockType: 3
+      unlockId: panic
+      showPopup: 1
+  - level: 6
+    xpRequired: 300
+    rewards:
     - unlockType: 1
       unlockId: mom
       showPopup: 1
+  - level: 7
+    xpRequired: 350
+    rewards:
+    - unlockType: 2
+      unlockId: roadie
+      showPopup: 1
+  - level: 8
+    xpRequired: 400
+    rewards:
+    - unlockType: 0
+      unlockId: badge_3
+      showPopup: 1
   badges:
   - badgeId: badge_1
-    badgeTitle: Just A Roadie
+    badgeTitle: Just a Roadie
     badgeSprite: {fileID: 1637954016605795844, guid: 2c91e0d81c99c1b4ebb7980ffaeec433, type: 3}
     coinReward: 40
+    roadiePointsReward: 2
+  - badgeId: badge_2
+    badgeTitle: Stage Hand
+    badgeSprite: {fileID: 1637954016605795844, guid: 2c91e0d81c99c1b4ebb7980ffaeec433, type: 3}
+    coinReward: 50
+    roadiePointsReward: 2
+  - badgeId: badge_3
+    badgeTitle: Rookie Helper
+    badgeSprite: {fileID: 1637954016605795844, guid: 2c91e0d81c99c1b4ebb7980ffaeec433, type: 3}
+    coinReward: 60
     roadiePointsReward: 2
