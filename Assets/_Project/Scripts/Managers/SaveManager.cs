@@ -90,6 +90,39 @@ public class SaveManager : MonoBehaviour
             CurrentSave.UnlockedChats = new();
         }
 
+        if (
+    CurrentSave
+    .CompletedConversations
+    == null
+)
+        {
+            CurrentSave
+                .CompletedConversations =
+                    new();
+        }
+
+        if (
+            CurrentSave
+            .ActiveConversations
+            == null
+        )
+        {
+            CurrentSave
+                .ActiveConversations =
+                    new();
+        }
+
+        if (
+            CurrentSave
+            .UnreadChats
+            == null
+        )
+        {
+            CurrentSave
+                .UnreadChats =
+                    new();
+        }
+
         if (CurrentSave.UnlockedScreens == null)
         {
             CurrentSave.UnlockedScreens = new();

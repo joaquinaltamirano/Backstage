@@ -16,5 +16,5 @@ MonoBehaviour:
   - FeatureId: panic
     DisplayName: Boton Antipanico 80%
     Description: Boton Antipanico 75%
-    Icon: {fileID: 4334783836991956000, guid: 9817ed1bb0be04f4b9f7a580320c232e, type: 3}
+    Icon: {fileID: 9186376438451665332, guid: 2ef84105f9150c9448d5a81d006d423e, type: 3}
     NotificationTarget: shop

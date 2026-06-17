@@ -15,6 +15,9 @@ public class PlayerSaveData
     public List<string> UnreadChats = new();
     public string LastOpenedChatId = "";
 
+    public List<string> CompletedConversations = new();
+    public List<ConversationSaveData> ActiveConversations = new();
+
     public List<string> UnlockedScreens;
     public List<string> PendingNotifications;
 
@@ -49,6 +52,11 @@ public class PlayerSaveData
 
         UnlockedBadges = new List<string>();
         UnlockedChats = new List<string>();
+
+        ActiveConversations = new();
+
+        CompletedConversations = new();
+
         UnlockedScreens = new List<string>();
         PendingNotifications = new List<string>();
 

@@ -400,6 +400,9 @@ public class UnlockPopupController
         featureImage
             .sprite =
             feature.Icon;
+
+        featureUnlockText.text =
+            "NUEVO EQUIPO!";
     }
 
     private void ShowScreen(

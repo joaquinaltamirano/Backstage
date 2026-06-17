@@ -55,6 +55,9 @@ public class ChatController : MonoBehaviour
     public GameObject ChatButtonPrefab;
     public GameObject MessagePrefab;
 
+    [Header("Conversation")]
+    public ConversationRenderer ConversationRenderer;
+
     private Image avatarImage;
 
     private void Awake()
@@ -67,6 +70,10 @@ public class ChatController : MonoBehaviour
 
     private void Start()
     {
+        ChatService
+            .Instance
+            ?.Initialize();
+
         RefreshChats();
     }
 
@@ -267,7 +274,19 @@ public class ChatController : MonoBehaviour
 
         SetupConversationHeader();
 
-        SpawnBuildingMessage();
+        ConversationDefinition
+            conversation =
+                ConversationService
+                .Instance
+                .GetConversation(
+                    CurrentChat
+                    .ChatId
+                );
+
+        ConversationRenderer
+            .RenderConversation(
+                conversation
+            );
     }
 
     private void SetupWorkHeader()
