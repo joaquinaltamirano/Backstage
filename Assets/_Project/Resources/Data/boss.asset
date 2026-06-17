@@ -20,16 +20,29 @@ MonoBehaviour:
   Blocks:
   - Type: 0
     EnemyMessages:
-    - Bienvenido a Backstage.
-    - Soy el Jefecingui
+    - Hola capo
     Options:
-    - OptionText: Ok
-      PlayerBubbleText: Ok
+    - OptionText: Hola
+      PlayerBubbleText: Holi
       CoinReward: 0
-      NextBlockIndex: 0
-    - OptionText: Esta bien
-      PlayerBubbleText: Buenoo
+      NextBlockIndex: 1
+    NextBlockIndex: 1
+    CanExit: 0
+  - Type: 0
+    EnemyMessages:
+    - Que haces
+    Options:
+    - OptionText: Nada
+      PlayerBubbleText: Nada
       CoinReward: 0
-      NextBlockIndex: 0
+      NextBlockIndex: 2
+    NextBlockIndex: 2
+    CanExit: 0
+  - Type: 0
+    EnemyMessages:
+    - Bueno
+    Options: []
     NextBlockIndex: -1
     CanExit: 1
+  TriggerType: 0
+  AppearanceWeight: 100

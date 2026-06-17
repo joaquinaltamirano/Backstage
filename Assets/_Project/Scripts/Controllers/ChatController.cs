@@ -74,6 +74,10 @@ public class ChatController : MonoBehaviour
             .Instance
             ?.Initialize();
 
+        ConversationService
+            .Instance
+            ?.InitializeConversations();
+
         RefreshChats();
     }
 
@@ -275,13 +279,18 @@ public class ChatController : MonoBehaviour
         SetupConversationHeader();
 
         ConversationDefinition
-            conversation =
-                ConversationService
-                .Instance
-                .GetConversation(
-                    CurrentChat
-                    .ChatId
-                );
+    conversation =
+        ConversationService
+        .Instance
+        .GetConversation(
+            CurrentChat
+            .ChatId
+        );
+
+        ConversationRenderer
+            .SetChat(
+                CurrentChat
+            );
 
         ConversationRenderer
             .RenderConversation(
