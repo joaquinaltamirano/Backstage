@@ -135,19 +135,19 @@ ConversationService
 
         int order = GetNextMessageOrder();
 
-        if (
-            existing
-            != null
-        )
+        if (existing != null)
         {
-            existing
-            .ConversationId =
-                conversation
-                .ConversationId;
+            existing.ConversationId =
+                conversation.ConversationId;
 
-            existing
-                .MessageOrder =
-                    order;
+            existing.MessageOrder =
+                order;
+
+            existing.CurrentBlockIndex = 0;
+
+            existing.IsCompleted = false;
+
+            existing.SelectedOptions.Clear();
         }
         else
         {
@@ -289,23 +289,28 @@ ConversationService
                 continue;
             }
 
-            Save.ActiveConversations.Add(
-                new ConversationSaveData()
+            Save.ActiveConversations.Add(new ConversationSaveData()
                 {
-                    ChatId =
-                        conversation.ChatId,
+                    ChatId = conversation.ChatId,
 
-                    ConversationId =
-                        conversation.ConversationId,
+                    ConversationId = conversation.ConversationId,
 
-                    MessageOrder = 0
+                    MessageOrder = 0,
+
+                    CurrentBlockIndex = 0,
+
+                    IsCompleted = false,
+
+                    SelectedOptions = new()
                 }
             );
-
-            Debug.Log(
-                $"Initialized intro conversation: " +
-                $"{conversation.ConversationId}"
-            );
         }
+    }
+
+    public ConversationSaveData GetConversationState(string chatId)
+    {
+        return Save
+            .ActiveConversations
+            .Find(c => c.ChatId == chatId);
     }
 }

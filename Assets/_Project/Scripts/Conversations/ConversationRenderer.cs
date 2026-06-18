@@ -3,21 +3,17 @@ using UnityEngine;
 using System.Collections;
 using UnityEngine.UI;
 
-public class
-ConversationRenderer
-    : MonoBehaviour
+public class ConversationRenderer : MonoBehaviour
 {
     [Header("References")]
     [SerializeField]
-    private Transform
-        content;
+    private Transform content;
 
     [SerializeField]
     private ScrollRect scrollRect;
 
     [SerializeField]
-    private GameObject
-        enemyMessagePrefab;
+    private GameObject enemyMessagePrefab;
 
     [SerializeField]
     private GameObject playerMessagePrefab;
@@ -25,31 +21,23 @@ ConversationRenderer
     [SerializeField]
     private GameObject verticalOptionPrefab;
 
-
-
     private ConversationDefinition currentConversation;
     private ChatData currentChat;
 
     private int currentBlockIndex;
 
-    public void RenderConversation(
-     ConversationDefinition conversation
- )
-    {
-        if (
-            conversation == null
-        )
-        {
-            Debug.LogWarning(
-                "Conversation missing."
-            );
+    private ConversationSaveData CurrentState =>
+    ConversationService.Instance.GetConversationState(currentConversation.ChatId);
 
+    public void RenderConversation(ConversationDefinition conversation)
+    {
+        if (conversation == null)
+        {
+            Debug.LogWarning("Conversation missing.");
             return;
         }
 
-        currentConversation =
-            conversation;
-
+        currentConversation = conversation;
         currentBlockIndex = 0;
 
         RenderCurrentBlock();
@@ -57,20 +45,11 @@ ConversationRenderer
 
     private void RenderCurrentBlock()
     {
-        Debug.Log(
-    $"Current Block: {currentBlockIndex}"
-);
+        Debug.Log($"Current Block: {currentBlockIndex}");
 
-        if (
-    currentBlockIndex < 0
-    ||
-    currentBlockIndex >=
-    currentConversation.Blocks.Count
-)
+        if (currentBlockIndex < 0 || currentBlockIndex >= currentConversation.Blocks.Count)
         {
-            Debug.LogError(
-                $"Invalid block index: {currentBlockIndex}"
-            );
+            Debug.LogError($"Invalid block index: {currentBlockIndex}");
 
             return;
         }
@@ -102,10 +81,10 @@ ConversationRenderer
         }
     }
 
-    private void SpawnOption(
-    PlayerOption option
-)
+    private void SpawnOption(PlayerOption option)
     {
+        Debug.Log($"Spawn Option: {option.OptionText}");
+
         GameObject obj =
             Instantiate(
                 verticalOptionPrefab,
@@ -122,7 +101,7 @@ ConversationRenderer
         );
 
         StartCoroutine(
-    ScrollToBottom()
+        ScrollToBottom()
 );
     }
 
@@ -166,6 +145,36 @@ ConversationRenderer
             .Coins +=
                 option.CoinReward;
 
+        ConversationBlock block =
+            currentConversation
+            .Blocks[
+                currentBlockIndex
+            ];
+
+        Debug.Log($"Options Count: {block.Options.Count}");
+
+        int optionIndex =
+            block.Options.IndexOf(
+                option
+            );
+
+        if (CurrentState != null)
+        {
+            CurrentState
+                .SelectedOptions
+                .Add(
+                    optionIndex
+                );
+
+            CurrentState
+                .CurrentBlockIndex =
+                    option.NextBlockIndex;
+        }
+
+        SaveManager
+            .Instance
+            .SaveGame();
+
         if (
             option.NextBlockIndex < 0
         )
@@ -174,10 +183,6 @@ ConversationRenderer
 
             return;
         }
-
-        Debug.Log(
-    $"Selected Option -> Next Block: {option.NextBlockIndex}"
-);
 
         currentBlockIndex =
             option.NextBlockIndex;
@@ -225,13 +230,11 @@ ConversationRenderer
                 );
         }
 
-        save.ActiveConversations
-            .RemoveAll(
-                c =>
-                c.ConversationId ==
-                currentConversation
-                .ConversationId
-            );
+        if (CurrentState != null)
+        {
+            CurrentState.IsCompleted =
+                true;
+        }
 
         SaveManager
             .Instance
@@ -286,6 +289,7 @@ ConversationRenderer
             label.text =
                 text;
         }
+
 
         StartCoroutine(
             ScrollToBottom()

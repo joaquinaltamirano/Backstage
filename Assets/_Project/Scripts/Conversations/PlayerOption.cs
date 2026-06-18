@@ -20,4 +20,7 @@ PlayerOption
     public int
         NextBlockIndex =
             -1;
+
+    [Header("UI")]
+    public Sprite OptionImage;
 }

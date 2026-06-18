@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ConversationDatabase
   Conversations:
   - {fileID: 11400000, guid: 011a4ebc01c73cc4f8eeec6ba01bea24, type: 2}
+  - {fileID: 11400000, guid: dc24c7cf6d686a241a3699767571f043, type: 2}
