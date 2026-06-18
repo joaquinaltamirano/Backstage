@@ -29,24 +29,140 @@ public class ConversationRenderer : MonoBehaviour
     private ConversationSaveData CurrentState =>
     ConversationService.Instance.GetConversationState(currentConversation.ChatId);
 
-    public void RenderConversation(ConversationDefinition conversation)
+    public void RenderConversation(
+    ConversationDefinition conversation
+)
     {
         if (conversation == null)
         {
-            Debug.LogWarning("Conversation missing.");
+            Debug.LogWarning(
+                "Conversation missing."
+            );
+
             return;
         }
 
-        currentConversation = conversation;
+        currentConversation =
+            conversation;
+
+        RebuildConversation();
+    }
+
+    private void RebuildConversation()
+    {
+        var state =
+            CurrentState;
+
+        if (state == null)
+        {
+            currentBlockIndex = 0;
+
+            RenderCurrentBlock();
+
+            return;
+        }
+
         currentBlockIndex = 0;
+
+        for (
+            int i = 0;
+            i < state.SelectedOptions.Count;
+            i++
+        )
+        {
+            ConversationBlock block =
+                currentConversation
+                .Blocks[
+                    currentBlockIndex
+                ];
+
+            foreach (
+                string message
+                in block.EnemyMessages
+            )
+            {
+                SpawnEnemyMessage(
+                    message
+                );
+            }
+
+            int optionIndex =
+                state
+                .SelectedOptions[i];
+
+            if (
+                optionIndex < 0
+                ||
+                optionIndex >=
+                block.Options.Count
+            )
+            {
+                Debug.LogError(
+                    $"Invalid option index: {optionIndex}"
+                );
+
+                return;
+            }
+
+            PlayerOption option =
+                block.Options[
+                    optionIndex
+                ];
+
+            SpawnPlayerMessage(
+                option
+                .PlayerBubbleText
+            );
+
+            currentBlockIndex =
+                option
+                .NextBlockIndex;
+        }
+
+        if (
+            state.IsCompleted
+        )
+        {
+            if (
+                currentBlockIndex >= 0
+                &&
+                currentBlockIndex <
+                currentConversation
+                .Blocks.Count
+            )
+            {
+                ConversationBlock block =
+                    currentConversation
+                    .Blocks[
+                        currentBlockIndex
+                    ];
+
+                foreach (
+                    string message
+                    in block.EnemyMessages
+                )
+                {
+                    SpawnEnemyMessage(
+                        message
+                    );
+                }
+            }
+
+            return;
+        }
+
+        currentBlockIndex =
+            Mathf.Max(
+                0,
+                state
+                .CurrentBlockIndex
+            );
 
         RenderCurrentBlock();
     }
 
     private void RenderCurrentBlock()
     {
-        Debug.Log($"Current Block: {currentBlockIndex}");
-
         if (currentBlockIndex < 0 || currentBlockIndex >= currentConversation.Blocks.Count)
         {
             Debug.LogError($"Invalid block index: {currentBlockIndex}");
@@ -83,8 +199,6 @@ public class ConversationRenderer : MonoBehaviour
 
     private void SpawnOption(PlayerOption option)
     {
-        Debug.Log($"Spawn Option: {option.OptionText}");
-
         GameObject obj =
             Instantiate(
                 verticalOptionPrefab,
@@ -150,8 +264,6 @@ public class ConversationRenderer : MonoBehaviour
             .Blocks[
                 currentBlockIndex
             ];
-
-        Debug.Log($"Options Count: {block.Options.Count}");
 
         int optionIndex =
             block.Options.IndexOf(
@@ -254,14 +366,6 @@ public class ConversationRenderer : MonoBehaviour
 
         EnemyMessageView view =
     obj.GetComponent<EnemyMessageView>();
-
-        Debug.Log(
-            $"View: {view}"
-        );
-
-        Debug.Log(
-            $"Chat: {currentChat}"
-        );
 
         if (
             view != null
