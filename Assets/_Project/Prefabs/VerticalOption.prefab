@@ -471,6 +471,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OptionButtonController
   optionText: {fileID: 1864035513022438294}
   button: {fileID: 4038456457974039231}
+  coinCost: {fileID: 6245034605005001129}
+  coinCostText: {fileID: 902735933533976339}
 --- !u!1 &9001354140698596692
 GameObject:
   m_ObjectHideFlags: 0

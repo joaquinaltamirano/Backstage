@@ -19,6 +19,9 @@ public class ConversationRenderer : MonoBehaviour
     private GameObject playerMessagePrefab;
 
     [SerializeField]
+    private GameObject imageBubblePrefab;
+
+    [SerializeField]
     private GameObject verticalOptionPrefab;
 
     private ConversationDefinition currentConversation;
@@ -186,6 +189,15 @@ public class ConversationRenderer : MonoBehaviour
             );
         }
 
+        if (
+            block.Image != null
+        )
+        {
+            SpawnImageMessage(
+                block.Image
+            );
+        }
+
         foreach (
             PlayerOption option
             in block.Options
@@ -195,6 +207,34 @@ public class ConversationRenderer : MonoBehaviour
                 option
             );
         }
+    }
+
+    private void SpawnImageMessage(
+    Sprite image
+)
+    {
+        GameObject obj =
+            Instantiate(
+                imageBubblePrefab,
+                content
+            );
+
+        ImageBubbleView view =
+            obj.GetComponent<
+                ImageBubbleView>();
+
+        if (
+            view != null
+        )
+        {
+            view.SetImage(
+                image
+            );
+        }
+
+        StartCoroutine(
+            ScrollToBottom()
+        );
     }
 
     private void SpawnOption(PlayerOption option)

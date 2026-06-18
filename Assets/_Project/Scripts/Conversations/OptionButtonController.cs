@@ -11,6 +11,12 @@ public class OptionButtonController : MonoBehaviour
     [SerializeField]
     private Button button;
 
+    [SerializeField]
+    private GameObject coinCost;
+
+    [SerializeField]
+    private TMP_Text coinCostText;
+
     private PlayerOption option;
 
     private Action<PlayerOption> callback;
@@ -24,7 +30,9 @@ public class OptionButtonController : MonoBehaviour
         this.callback = callback;
 
         optionText.text =
-            option.OptionText;
+    option.OptionText;
+
+        SetupCoinDisplay();
 
         button.onClick.RemoveAllListeners();
 
@@ -38,5 +46,43 @@ public class OptionButtonController : MonoBehaviour
         callback?.Invoke(
             option
         );
+    }
+
+    private void SetupCoinDisplay()
+    {
+        int value =
+            option.CoinReward;
+
+        coinCost.SetActive(
+            value != 0
+        );
+
+        if (value == 0)
+            return;
+
+        coinCostText.text =
+            value > 0
+            ? $"+{value}"
+            : value.ToString();
+
+        coinCostText.color =
+            value > 0
+            ? Color.green
+            : Color.red;
+
+        if (
+            value < 0
+            &&
+            SaveManager
+                .Instance
+                .CurrentSave
+                .Coins
+                <
+                Mathf.Abs(value)
+        )
+        {
+            button.interactable =
+                false;
+        }
     }
 }

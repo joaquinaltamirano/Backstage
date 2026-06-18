@@ -15,6 +15,9 @@ public class ConversationBlock
         EnemyMessages =
             new();
 
+    [Header("Image")]
+    public Sprite Image;
+
     [Header("Player Options")]
     public List<PlayerOption>
         Options =

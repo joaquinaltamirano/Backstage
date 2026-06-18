@@ -20,13 +20,26 @@ MonoBehaviour:
   Blocks:
   - Type: 0
     EnemyMessages:
-    - holi
+    - dame plata
+    Image: {fileID: 0}
     Options:
-    - OptionText: Hola
-      PlayerBubbleText: Holi
-      CoinReward: 0
+    - OptionText: ok
+      PlayerBubbleText: devolveme
+      CoinReward: -20
+      NextBlockIndex: 1
+      OptionImage: {fileID: 0}
+    - OptionText: dame vos
+      PlayerBubbleText: dame vos
+      CoinReward: 20
       NextBlockIndex: -1
       OptionImage: {fileID: 0}
+    NextBlockIndex: 1
+    CanExit: 0
+  - Type: 0
+    EnemyMessages:
+    - te re cabio
+    Image: {fileID: 9186376438451665332, guid: 2ef84105f9150c9448d5a81d006d423e, type: 3}
+    Options: []
     NextBlockIndex: -1
     CanExit: 0
   TriggerType: 0
