@@ -16,6 +16,25 @@ public class SimulationController : MonoBehaviour
 
     private void Start()
     {
+        EventData evt =
+        GameManager
+        .Instance
+        .SelectedEvent;
+
+        if (evt != null)
+        {
+            eventText.text =
+                evt.EventName;
+
+            durationText.text =
+                $"{evt.DurationMinutes} min";
+
+            difficultyText.text =
+                evt.Difficulty
+                .ToString();
+
+        }
+
         simulateButton.onClick.AddListener(SimulateRun);
     }
 

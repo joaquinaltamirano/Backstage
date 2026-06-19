@@ -31,4 +31,6 @@ public class ConversationBlock
     public bool
         CanExit =
             true;
+
+    public List<EventData> Events = new();
 }

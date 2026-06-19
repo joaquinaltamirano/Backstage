@@ -6,6 +6,9 @@ public class GameManager : MonoBehaviour
 
     public GameState CurrentState;
 
+    public EventData
+    SelectedEvent;
+
     public PerformanceResultData CurrentRunResult;
 
     private void Awake()

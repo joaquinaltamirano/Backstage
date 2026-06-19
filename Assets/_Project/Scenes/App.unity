@@ -1050,6 +1050,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   CurrentState: 0
+  SelectedEvent:
+    EventName: 
+    DurationMinutes: 0
+    CoinReward: 0
+    Difficulty: 0
   CurrentRunResult:
     XPReward: 0
     CoinReward: 0
@@ -22978,7 +22983,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConversationRenderer
   content: {fileID: 1459507006}
+  scrollRect: {fileID: 1927832425}
   enemyMessagePrefab: {fileID: 956441194895119797, guid: 3592a705a54068a4c80027c80e3c4975, type: 3}
+  playerMessagePrefab: {fileID: 4157147352818499601, guid: c95826ad08e521f448ed12339472e85d, type: 3}
+  imageBubblePrefab: {fileID: 3279608448802712295, guid: 835b6b3c8c9f6f944bd6d184d7752e55, type: 3}
+  verticalOptionPrefab: {fileID: 8026524172311907973, guid: 11672027805fe0049a0c31d8f7469b7b, type: 3}
+  eventOptionPrefab: {fileID: 4291174453920074338, guid: 9a5bac2fee5cdaa4aac0a83c0ecbfa73, type: 3}
 --- !u!4 &2061767420
 Transform:
   m_ObjectHideFlags: 0

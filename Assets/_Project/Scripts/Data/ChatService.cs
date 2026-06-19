@@ -228,4 +228,15 @@ public class ChatService
                 chatId
             );
     }
+
+    public ChatData GetChat(
+    string chatId
+)
+    {
+        return chats.Find(
+            c =>
+            c.ChatId ==
+            chatId
+        );
+    }
 }

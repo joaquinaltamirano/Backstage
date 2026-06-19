@@ -24,6 +24,13 @@ public class ConversationRenderer : MonoBehaviour
     [SerializeField]
     private GameObject verticalOptionPrefab;
 
+    [SerializeField]
+    private GameObject
+    eventOptionPrefab;
+
+    private EventData
+    pendingEvent;
+
     private ConversationDefinition currentConversation;
     private ChatData currentChat;
 
@@ -198,15 +205,115 @@ public class ConversationRenderer : MonoBehaviour
             );
         }
 
-        foreach (
-            PlayerOption option
-            in block.Options
-        )
+        if (
+    block.Type ==
+    ConversationBlockType.EventChoice
+)
         {
-            SpawnOption(
-                option
-            );
+            foreach (
+                EventData evt
+                in block.Events
+            )
+            {
+                SpawnEventOption(
+                    evt
+                );
+            }
+
+            if (
+                block.NextBlockIndex >= 0
+                &&
+                block.NextBlockIndex <
+                currentConversation
+                    .Blocks.Count
+            )
+            {
+                ConversationBlock nextBlock =
+                    currentConversation
+                    .Blocks[
+                        block.NextBlockIndex
+                    ];
+
+                foreach (
+                    string message
+                    in nextBlock
+                        .EnemyMessages
+                )
+                {
+                    SpawnEnemyMessage(
+                        message
+                    );
+                }
+
+                if (
+                    nextBlock.Image != null
+                )
+                {
+                    SpawnImageMessage(
+                        nextBlock.Image
+                    );
+                }
+            }
         }
+        else
+        {
+            foreach (
+                PlayerOption option
+                in block.Options
+            )
+            {
+                SpawnOption(
+                    option
+                );
+            }
+        }
+
+        bool hasOptions =
+    block.Options.Count > 0;
+
+        bool hasEvents =
+            block.Events.Count > 0;
+
+        if (
+    !hasOptions
+    &&
+    !hasEvents
+    &&
+    block.NextBlockIndex >= 0
+)
+        {
+            currentBlockIndex =
+                block.NextBlockIndex;
+
+            RenderCurrentBlock();
+
+            return;
+        }
+
+if (
+    !hasOptions
+    &&
+    !hasEvents
+)
+        {
+            if (block.NextBlockIndex >= 0)
+            {
+                currentBlockIndex =
+                    block.NextBlockIndex;
+
+                RenderCurrentBlock();
+
+                return;
+            }
+
+            if (pendingEvent != null)
+            {
+                LaunchSelectedEvent();
+
+                return;
+            }
+        }
+
     }
 
     private void SpawnImageMessage(
@@ -342,6 +449,71 @@ public class ConversationRenderer : MonoBehaviour
         RenderCurrentBlock();
     }
 
+    private void SpawnEventOption(
+    EventData eventData
+)
+    {
+        GameObject obj =
+            Instantiate(
+                eventOptionPrefab,
+                content
+            );
+
+        EventOptionController
+            controller =
+                obj.GetComponent<
+                    EventOptionController>();
+
+        controller.Initialize(
+            eventData,
+            OnEventSelected
+        );
+    }
+
+    private void OnEventSelected(
+    EventData eventData
+)
+    {
+        pendingEvent =
+            eventData;
+
+        ClearOptions();
+
+        ConversationBlock block =
+            currentConversation
+            .Blocks[currentBlockIndex];
+
+        if (block.NextBlockIndex >= 0)
+        {
+            currentBlockIndex =
+                block.NextBlockIndex;
+
+            RenderCurrentBlock();
+
+            return;
+        }
+
+        LaunchSelectedEvent();
+    }
+
+    private void LaunchSelectedEvent()
+    {
+        GameManager
+            .Instance
+            .SelectedEvent =
+                pendingEvent;
+
+        pendingEvent = null;
+
+        ScreenManager
+            .Instance
+            .OpenScreen(
+                ScreenManager
+                .ScreenType
+                .Simulation
+            );
+    }
+
     private void ClearOptions()
     {
         OptionButtonController[]
@@ -413,13 +585,26 @@ public class ConversationRenderer : MonoBehaviour
             currentChat != null
         )
         {
-            view.SetAvatar(
-                ChatController
-                .Instance
-                .GetAvatar(
-                    currentChat.ChatType
-                )
-            );
+            if (
+    currentChat.ChatId == "work"
+)
+            {
+                view.SetAvatar(
+                    ChatController
+                    .Instance
+                    .BossAvatar
+                );
+            }
+            else
+            {
+                view.SetAvatar(
+                    ChatController
+                    .Instance
+                    .GetAvatar(
+                        currentChat.ChatType
+                    )
+                );
+            }
         }
 
         TMP_Text label =

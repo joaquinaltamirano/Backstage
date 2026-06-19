@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd6499ea1d0b40f4dbb0c359b97f9a15, type: 3}
+  m_Name: work
+  m_EditorClassIdentifier: Assembly-CSharp::ConversationDefinition
+  ConversationId: work_intro
+  ChatId: work
+  UnlockLevel: 0
+  IsIntro: 1
+  IsRepeatable: 0
+  Blocks:
+  - Type: 0
+    EnemyMessages:
+    - queres laburar
+    Image: {fileID: 0}
+    Options:
+    - OptionText: si
+      PlayerBubbleText: si
+      CoinReward: 0
+      NextBlockIndex: 1
+      OptionImage: {fileID: 0}
+    NextBlockIndex: 1
+    CanExit: 0
+    Events: []
+  - Type: 3
+    EnemyMessages:
+    - bien
+    Image: {fileID: 0}
+    Options: []
+    NextBlockIndex: 2
+    CanExit: 0
+    Events:
+    - EventName: FUTBOL
+      DurationMinutes: 2
+      CoinReward: 30
+      Difficulty: 0
+  - Type: 0
+    EnemyMessages:
+    - LABURA ENTONCES
+    Image: {fileID: 0}
+    Options: []
+    NextBlockIndex: -1
+    CanExit: 0
+    Events: []
+  TriggerType: 0
+  AppearanceWeight: 100

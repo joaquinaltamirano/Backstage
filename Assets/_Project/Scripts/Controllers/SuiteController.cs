@@ -54,6 +54,10 @@ public class SuiteController : MonoBehaviour
 
     private void OnEnable()
     {
+        ChatController
+            .Instance
+            ?.RefreshChats();
+
         RefreshSuite();
     }
 

@@ -100,11 +100,26 @@ public class ChatController : MonoBehaviour
 
     public void OpenWorkChat()
     {
-        ScreenManager.Instance
-        .OpenScreen(
-            ScreenManager
-            .ScreenType
-            .Simulation
+        ChatData workChat =
+            ChatService
+            .Instance
+            .GetChat(
+                "work"
+            );
+
+        if (
+            workChat == null
+        )
+        {
+            Debug.LogError(
+                "Work chat not found."
+            );
+
+            return;
+        }
+
+        OpenChat(
+            workChat
         );
     }
 
