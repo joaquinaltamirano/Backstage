@@ -6,168 +6,88 @@ using UnityEngine.UI;
 public class ConversationRenderer : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField]
-    private Transform content;
+    [SerializeField] private Transform content;
+    [SerializeField] private ScrollRect scrollRect;
+    [SerializeField] private GameObject enemyMessagePrefab;
+    [SerializeField] private GameObject playerMessagePrefab;
+    [SerializeField] private GameObject imageBubblePrefab;
+    [SerializeField] private GameObject verticalOptionPrefab;
+    [SerializeField] private GameObject eventOptionPrefab;
 
-    [SerializeField]
-    private ScrollRect scrollRect;
+    [Header("Smooth Scroll Settings")]
+    [SerializeField] private float scrollDuration = 0.25f; // Duración en segundos del movimiento suave
 
-    [SerializeField]
-    private GameObject enemyMessagePrefab;
-
-    [SerializeField]
-    private GameObject playerMessagePrefab;
-
-    [SerializeField]
-    private GameObject imageBubblePrefab;
-
-    [SerializeField]
-    private GameObject verticalOptionPrefab;
-
-    [SerializeField]
-    private GameObject
-    eventOptionPrefab;
-
-    private EventData
-    pendingEvent;
-
+    private EventData pendingEvent;
     private ConversationDefinition currentConversation;
     private ChatData currentChat;
-
     private int currentBlockIndex;
 
-    private ConversationSaveData CurrentState =>
-    ConversationService.Instance.GetConversationState(currentConversation.ChatId);
+    private Coroutine scrollCoroutine; // Referencia para controlar el scroll activo
 
-    public void RenderConversation(
-    ConversationDefinition conversation
-)
+    private ConversationSaveData CurrentState =>
+        ConversationService.Instance.GetConversationState(currentConversation.ChatId);
+
+    public void RenderConversation(ConversationDefinition conversation)
     {
         if (conversation == null)
         {
-            Debug.LogWarning(
-                "Conversation missing."
-            );
-
+            Debug.LogWarning("Conversation missing.");
             return;
         }
 
-        currentConversation =
-            conversation;
-
+        currentConversation = conversation;
         RebuildConversation();
     }
 
     private void RebuildConversation()
     {
-        var state =
-            CurrentState;
+        var state = CurrentState;
 
         if (state == null)
         {
             currentBlockIndex = 0;
-
             RenderCurrentBlock();
-
             return;
         }
 
         currentBlockIndex = 0;
 
-        for (
-            int i = 0;
-            i < state.SelectedOptions.Count;
-            i++
-        )
+        for (int i = 0; i < state.SelectedOptions.Count; i++)
         {
-            ConversationBlock block =
-                currentConversation
-                .Blocks[
-                    currentBlockIndex
-                ];
+            ConversationBlock block = currentConversation.Blocks[currentBlockIndex];
 
-            foreach (
-                string message
-                in block.EnemyMessages
-            )
+            foreach (string message in block.EnemyMessages)
             {
-                SpawnEnemyMessage(
-                    message
-                );
+                SpawnEnemyMessage(message);
             }
 
-            int optionIndex =
-                state
-                .SelectedOptions[i];
+            int optionIndex = state.SelectedOptions[i];
 
-            if (
-                optionIndex < 0
-                ||
-                optionIndex >=
-                block.Options.Count
-            )
+            if (optionIndex < 0 || optionIndex >= block.Options.Count)
             {
-                Debug.LogError(
-                    $"Invalid option index: {optionIndex}"
-                );
-
+                Debug.LogError($"Invalid option index: {optionIndex}");
                 return;
             }
 
-            PlayerOption option =
-                block.Options[
-                    optionIndex
-                ];
-
-            SpawnPlayerMessage(
-                option
-                .PlayerBubbleText
-            );
-
-            currentBlockIndex =
-                option
-                .NextBlockIndex;
+            PlayerOption option = block.Options[optionIndex];
+            SpawnPlayerMessage(option.PlayerBubbleText);
+            currentBlockIndex = option.NextBlockIndex;
         }
 
-        if (
-            state.IsCompleted
-        )
+        if (state.IsCompleted)
         {
-            if (
-                currentBlockIndex >= 0
-                &&
-                currentBlockIndex <
-                currentConversation
-                .Blocks.Count
-            )
+            if (currentBlockIndex >= 0 && currentBlockIndex < currentConversation.Blocks.Count)
             {
-                ConversationBlock block =
-                    currentConversation
-                    .Blocks[
-                        currentBlockIndex
-                    ];
-
-                foreach (
-                    string message
-                    in block.EnemyMessages
-                )
+                ConversationBlock block = currentConversation.Blocks[currentBlockIndex];
+                foreach (string message in block.EnemyMessages)
                 {
-                    SpawnEnemyMessage(
-                        message
-                    );
+                    SpawnEnemyMessage(message);
                 }
             }
-
             return;
         }
 
-        currentBlockIndex =
-            Mathf.Max(
-                0,
-                state
-                .CurrentBlockIndex
-            );
-
+        currentBlockIndex = Mathf.Max(0, state.CurrentBlockIndex);
         RenderCurrentBlock();
     }
 
@@ -176,320 +96,159 @@ public class ConversationRenderer : MonoBehaviour
         if (currentBlockIndex < 0 || currentBlockIndex >= currentConversation.Blocks.Count)
         {
             Debug.LogError($"Invalid block index: {currentBlockIndex}");
-
             return;
         }
 
-        ConversationBlock block =
-            currentConversation
-            .Blocks[
-                currentBlockIndex
-            ];
+        ConversationBlock block = currentConversation.Blocks[currentBlockIndex];
 
-        foreach (
-            string message
-            in block.EnemyMessages
-        )
+        foreach (string message in block.EnemyMessages)
         {
-            SpawnEnemyMessage(
-                message
-            );
+            SpawnEnemyMessage(message);
         }
 
-        if (
-            block.Image != null
-        )
+        if (block.Image != null)
         {
-            SpawnImageMessage(
-                block.Image
-            );
+            SpawnImageMessage(block.Image);
         }
 
-        if (
-    block.Type ==
-    ConversationBlockType.EventChoice
-)
+        if (block.Type == ConversationBlockType.EventChoice)
         {
-            foreach (
-                EventData evt
-                in block.Events
-            )
+            foreach (EventData evt in block.Events)
             {
-                SpawnEventOption(
-                    evt
-                );
+                SpawnEventOption(evt);
             }
 
-            if (
-                block.NextBlockIndex >= 0
-                &&
-                block.NextBlockIndex <
-                currentConversation
-                    .Blocks.Count
-            )
+            if (block.NextBlockIndex >= 0 && block.NextBlockIndex < currentConversation.Blocks.Count)
             {
-                ConversationBlock nextBlock =
-                    currentConversation
-                    .Blocks[
-                        block.NextBlockIndex
-                    ];
+                ConversationBlock nextBlock = currentConversation.Blocks[block.NextBlockIndex];
 
-                foreach (
-                    string message
-                    in nextBlock
-                        .EnemyMessages
-                )
+                foreach (string message in nextBlock.EnemyMessages)
                 {
-                    SpawnEnemyMessage(
-                        message
-                    );
+                    SpawnEnemyMessage(message);
                 }
 
-                if (
-                    nextBlock.Image != null
-                )
+                if (nextBlock.Image != null)
                 {
-                    SpawnImageMessage(
-                        nextBlock.Image
-                    );
+                    SpawnImageMessage(nextBlock.Image);
                 }
             }
         }
         else
         {
-            foreach (
-                PlayerOption option
-                in block.Options
-            )
+            foreach (PlayerOption option in block.Options)
             {
-                SpawnOption(
-                    option
-                );
+                SpawnOption(option);
             }
         }
 
-        bool hasOptions =
-    block.Options.Count > 0;
+        bool hasOptions = block.Options.Count > 0;
+        bool hasEvents = block.Events.Count > 0;
 
-        bool hasEvents =
-            block.Events.Count > 0;
-
-        if (
-    !hasOptions
-    &&
-    !hasEvents
-    &&
-    block.NextBlockIndex >= 0
-)
+        if (!hasOptions && !hasEvents && block.NextBlockIndex >= 0)
         {
-            currentBlockIndex =
-                block.NextBlockIndex;
-
+            currentBlockIndex = block.NextBlockIndex;
             RenderCurrentBlock();
-
             return;
         }
 
-if (
-    !hasOptions
-    &&
-    !hasEvents
-)
+        if (!hasOptions && !hasEvents)
         {
             if (block.NextBlockIndex >= 0)
             {
-                currentBlockIndex =
-                    block.NextBlockIndex;
-
+                currentBlockIndex = block.NextBlockIndex;
                 RenderCurrentBlock();
-
                 return;
             }
 
             if (pendingEvent != null)
             {
                 LaunchSelectedEvent();
-
                 return;
             }
         }
-
     }
 
-    private void SpawnImageMessage(
-    Sprite image
-)
+    private void SpawnImageMessage(Sprite image)
     {
-        GameObject obj =
-            Instantiate(
-                imageBubblePrefab,
-                content
-            );
+        GameObject obj = Instantiate(imageBubblePrefab, content);
+        ImageBubbleView view = obj.GetComponent<ImageBubbleView>();
 
-        ImageBubbleView view =
-            obj.GetComponent<
-                ImageBubbleView>();
-
-        if (
-            view != null
-        )
+        if (view != null)
         {
-            view.SetImage(
-                image
-            );
+            view.SetImage(image);
         }
 
-        StartCoroutine(
-            ScrollToBottom()
-        );
+        TriggerSmoothScroll();
     }
 
     private void SpawnOption(PlayerOption option)
     {
-        GameObject obj =
-            Instantiate(
-                verticalOptionPrefab,
-                content
-            );
+        GameObject obj = Instantiate(verticalOptionPrefab, content);
+        OptionButtonController controller = obj.GetComponent<OptionButtonController>();
 
-        OptionButtonController controller =
-            obj.GetComponent<
-                OptionButtonController>();
-
-        controller.Initialize(
-            option,
-            OnOptionSelected
-        );
-
-        StartCoroutine(
-        ScrollToBottom()
-);
+        controller.Initialize(option, OnOptionSelected);
+        TriggerSmoothScroll();
     }
 
-    private void SpawnPlayerMessage(
-    string text
-)
+    private void SpawnPlayerMessage(string text)
     {
-        GameObject obj =
-            Instantiate(
-                playerMessagePrefab,
-                content
-            );
-
-        TMP_Text label =
-            obj.GetComponentInChildren<
-                TMP_Text>();
+        GameObject obj = Instantiate(playerMessagePrefab, content);
+        TMP_Text label = obj.GetComponentInChildren<TMP_Text>();
 
         if (label != null)
         {
             label.text = text;
         }
 
-        StartCoroutine(
-    ScrollToBottom()
-);
+        TriggerSmoothScroll();
     }
 
-    private void OnOptionSelected(
-    PlayerOption option
-)
+    private void OnOptionSelected(PlayerOption option)
     {
         ClearOptions();
+        SpawnPlayerMessage(option.PlayerBubbleText);
 
-        SpawnPlayerMessage(
-            option.PlayerBubbleText
-        );
-
-        SaveManager
-            .Instance
-            .CurrentSave
-            .Coins +=
-                option.CoinReward;
-
-        ConversationBlock block =
-            currentConversation
-            .Blocks[
-                currentBlockIndex
-            ];
-
-        int optionIndex =
-            block.Options.IndexOf(
-                option
-            );
+        SaveManager.Instance.CurrentSave.Coins += option.CoinReward;
+        ConversationBlock block = currentConversation.Blocks[currentBlockIndex];
+        int optionIndex = block.Options.IndexOf(option);
 
         if (CurrentState != null)
         {
-            CurrentState
-                .SelectedOptions
-                .Add(
-                    optionIndex
-                );
-
-            CurrentState
-                .CurrentBlockIndex =
-                    option.NextBlockIndex;
+            CurrentState.SelectedOptions.Add(optionIndex);
+            CurrentState.CurrentBlockIndex = option.NextBlockIndex;
         }
 
-        SaveManager
-            .Instance
-            .SaveGame();
+        SaveManager.Instance.SaveGame();
 
-        if (
-            option.NextBlockIndex < 0
-        )
+        if (option.NextBlockIndex < 0)
         {
             CompleteConversation();
-
             return;
         }
 
-        currentBlockIndex =
-            option.NextBlockIndex;
-
+        currentBlockIndex = option.NextBlockIndex;
         RenderCurrentBlock();
     }
 
-    private void SpawnEventOption(
-    EventData eventData
-)
+    private void SpawnEventOption(EventData eventData)
     {
-        GameObject obj =
-            Instantiate(
-                eventOptionPrefab,
-                content
-            );
-
-        EventOptionController
-            controller =
-                obj.GetComponent<
-                    EventOptionController>();
-
-        controller.Initialize(
-            eventData,
-            OnEventSelected
-        );
+        GameObject obj = Instantiate(eventOptionPrefab, content);
+        EventOptionController controller = obj.GetComponent<EventOptionController>();
+        controller.Initialize(eventData, OnEventSelected);
+        TriggerSmoothScroll();
     }
 
-    private void OnEventSelected(
-    EventData eventData
-)
+    private void OnEventSelected(EventData eventData)
     {
-        pendingEvent =
-            eventData;
-
+        pendingEvent = eventData;
         ClearOptions();
 
-        ConversationBlock block =
-            currentConversation
-            .Blocks[currentBlockIndex];
+        ConversationBlock block = currentConversation.Blocks[currentBlockIndex];
 
         if (block.NextBlockIndex >= 0)
         {
-            currentBlockIndex =
-                block.NextBlockIndex;
-
+            currentBlockIndex = block.NextBlockIndex;
             RenderCurrentBlock();
-
             return;
         }
 
@@ -498,154 +257,112 @@ if (
 
     private void LaunchSelectedEvent()
     {
-        GameManager
-            .Instance
-            .SelectedEvent =
-                pendingEvent;
-
+        GameManager.Instance.SelectedEvent = pendingEvent;
         pendingEvent = null;
-
-        ScreenManager
-            .Instance
-            .OpenScreen(
-                ScreenManager
-                .ScreenType
-                .Simulation
-            );
+        ScreenManager.Instance.OpenScreen(ScreenManager.ScreenType.Simulation);
     }
 
     private void ClearOptions()
     {
-        OptionButtonController[]
-            options =
-                content.GetComponentsInChildren<
-                    OptionButtonController>();
+        OptionButtonController[] options = content.GetComponentsInChildren<OptionButtonController>();
 
-        foreach (
-            var option
-            in options
-        )
+        foreach (var option in options)
         {
-            Destroy(
-                option.gameObject
-            );
+            Destroy(option.gameObject);
         }
     }
 
     private void CompleteConversation()
     {
-        PlayerSaveData save =
-            SaveManager
-            .Instance
-            .CurrentSave;
+        PlayerSaveData save = SaveManager.Instance.CurrentSave;
 
-        if (
-            !save.CompletedConversations
-            .Contains(
-                currentConversation
-                .ConversationId
-            )
-        )
+        if (!save.CompletedConversations.Contains(currentConversation.ConversationId))
         {
-            save.CompletedConversations
-                .Add(
-                    currentConversation
-                    .ConversationId
-                );
+            save.CompletedConversations.Add(currentConversation.ConversationId);
         }
 
         if (CurrentState != null)
         {
-            CurrentState.IsCompleted =
-                true;
+            CurrentState.IsCompleted = true;
         }
 
-        SaveManager
-            .Instance
-            .SaveGame();
+        SaveManager.Instance.SaveGame();
     }
 
-    private void
-    SpawnEnemyMessage(
-        string text
-    )
+    private void SpawnEnemyMessage(string text)
     {
-        GameObject obj =
-            Instantiate(
-                enemyMessagePrefab,
-                content
-            );
+        GameObject obj = Instantiate(enemyMessagePrefab, content);
+        EnemyMessageView view = obj.GetComponent<EnemyMessageView>();
 
-        EnemyMessageView view =
-    obj.GetComponent<EnemyMessageView>();
-
-        if (
-            view != null
-            &&
-            currentChat != null
-        )
+        if (view != null && currentChat != null)
         {
-            if (
-    currentChat.ChatId == "work"
-)
+            if (currentChat.ChatId == "work")
             {
-                view.SetAvatar(
-                    ChatController
-                    .Instance
-                    .BossAvatar
-                );
+                view.SetAvatar(ChatController.Instance.BossAvatar);
             }
             else
             {
-                view.SetAvatar(
-                    ChatController
-                    .Instance
-                    .GetAvatar(
-                        currentChat.ChatType
-                    )
-                );
+                view.SetAvatar(ChatController.Instance.GetAvatar(currentChat.ChatType));
             }
         }
 
-        TMP_Text label =
-            obj.GetComponentInChildren
-            <TMP_Text>();
+        TMP_Text label = obj.GetComponentInChildren<TMP_Text>();
 
-        if (
-            label != null
-        )
+        if (label != null)
         {
-            label.text =
-                text;
+            label.text = text;
         }
 
-
-        StartCoroutine(
-            ScrollToBottom()
-        );
+        TriggerSmoothScroll();
     }
 
-    private IEnumerator ScrollToBottom()
+    private void TriggerSmoothScroll()
     {
-        yield return null;
+        if (scrollCoroutine != null)
+        {
+            StopCoroutine(scrollCoroutine);
+        }
+        scrollCoroutine = StartCoroutine(ScrollToBottomSmoothRoutine());
+    }
+
+    private IEnumerator ScrollToBottomSmoothRoutine()
+    {
+        // Esperamos al final del frame para que uGUI tenga los tamaños reales de lo que se instanció
         yield return new WaitForEndOfFrame();
 
+        if (content == null || scrollRect == null) yield break;
+
+        // Forzamos el recalculo interno de la UI nativa antes de mover el scroll
         Canvas.ForceUpdateCanvases();
+        LayoutRebuilder.ForceRebuildLayoutImmediate(content.GetComponent<RectTransform>());
 
-        LayoutRebuilder
-            .ForceRebuildLayoutImmediate(
-                content.GetComponent<RectTransform>()
-            );
+        float elapsedTime = 0f;
+        float startPosition = scrollRect.verticalNormalizedPosition;
+        float targetPosition = 0f; // 0 es abajo de todo en uGUI
 
-        if (scrollRect != null)
+        // Si ya estamos abajo, nos ahorramos la corrutina
+        if (Mathf.Abs(startPosition - targetPosition) < 0.001f)
         {
-            scrollRect.verticalNormalizedPosition = 0f;
+            scrollRect.verticalNormalizedPosition = targetPosition;
+            yield break;
         }
+
+        while (elapsedTime < scrollDuration)
+        {
+            elapsedTime += Time.deltaTime;
+            float t = elapsedTime / scrollDuration;
+
+            // Interpolación suavizada (acelera al inicio, frena con amortiguación al final)
+            t = Mathf.SmoothStep(0f, 1f, t);
+
+            scrollRect.verticalNormalizedPosition = Mathf.Lerp(startPosition, targetPosition, t);
+            yield return null;
+        }
+
+        scrollRect.verticalNormalizedPosition = targetPosition;
     }
 
-    public void SetChat(
-    ChatData chat
-)
+    public void SetChat(ChatData chat)
     {
         currentChat = chat;
     }
