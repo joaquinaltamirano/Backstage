@@ -123,6 +123,11 @@ public class SaveManager : MonoBehaviour
                     new();
         }
 
+        if (CurrentSave.Skills == null)
+        {
+            CurrentSave.Skills = new();
+        }
+
         if (CurrentSave.UnlockedScreens == null)
         {
             CurrentSave.UnlockedScreens = new();

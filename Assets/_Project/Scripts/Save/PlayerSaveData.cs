@@ -21,6 +21,8 @@ public class PlayerSaveData
     public List<string> UnlockedScreens;
     public List<string> PendingNotifications;
 
+    public List<SkillSaveData> Skills;
+
     public List<string> OwnedCosmetics;
 
     public string EquippedHairHat;
@@ -59,6 +61,8 @@ public class PlayerSaveData
 
         UnlockedScreens = new List<string>();
         PendingNotifications = new List<string>();
+
+        Skills = new();
 
         OwnedCosmetics = new List<string>();
 

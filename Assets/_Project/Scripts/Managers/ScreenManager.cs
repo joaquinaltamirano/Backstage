@@ -10,6 +10,7 @@ public class ScreenManager : MonoBehaviour
         Gallery,
         Settings,
         Suite,
+        Roadie,
         Simulation,
         Performance
     }
@@ -37,6 +38,9 @@ public class ScreenManager : MonoBehaviour
 
     [SerializeField]
     private GameObject screenPerformance;
+
+    [SerializeField]
+    private GameObject screenRoadie;
 
     private void Awake()
     {
@@ -84,6 +88,10 @@ public class ScreenManager : MonoBehaviour
             case ScreenType.Performance:
                 screenPerformance.SetActive(true);
                 break;
+
+            case ScreenType.Roadie:
+                screenRoadie.SetActive(true);
+                break;
         }
     }
 
@@ -117,6 +125,11 @@ public class ScreenManager : MonoBehaviour
         OpenScreen(ScreenType.Performance);
     }
 
+    public void OpenRoadie()
+    {
+        OpenScreen(ScreenType.Roadie);
+    }
+
     private void HideAll()
     {
         if (screenMainMenu != null)
@@ -136,6 +149,9 @@ public class ScreenManager : MonoBehaviour
 
         if (screenPerformance != null)
             screenPerformance.SetActive(false);
+
+        if (screenRoadie != null)
+            screenRoadie.SetActive(false);
     }
 
     public void ExitGame()
