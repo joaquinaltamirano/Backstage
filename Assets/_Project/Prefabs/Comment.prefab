@@ -34,7 +34,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 500, y: 7}
+  m_AnchoredPosition: {x: 0, y: -1}
   m_SizeDelta: {x: 900, y: 2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1704852364276368151
@@ -386,8 +386,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 605.5742, y: -78.71829}
-  m_SizeDelta: {x: 606.2603, y: 149.3303}
+  m_AnchoredPosition: {x: -50, y: -66.161545}
+  m_SizeDelta: {x: 606.2603, y: 131.8905}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2665163478180662660
 CanvasRenderer:
@@ -459,9 +459,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7388980126911624770}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 500, y: -240}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 0, y: 1}
   m_SizeDelta: {x: 900, y: 2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3065289998890532988
@@ -536,7 +536,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 741.4517, y: -42.699627}
+  m_AnchoredPosition: {x: 501.43, y: -69}
   m_SizeDelta: {x: 649.1455, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6028960606739366694
@@ -650,6 +650,7 @@ GameObject:
   - component: {fileID: 7388980126911624770}
   - component: {fileID: 5751393550168251443}
   - component: {fileID: 38698973955150902}
+  - component: {fileID: 4183186394702088775}
   m_Layer: 0
   m_Name: Comment
   m_TagString: Untagged
@@ -678,7 +679,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 210}
+  m_SizeDelta: {x: 910, y: 260}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5751393550168251443
 CanvasRenderer:
@@ -718,6 +719,23 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &4183186394702088775
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7964811423242512152}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e046b9f671e1d4d4e81c8e8309c55c91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CommentController
+  avatarImage: {fileID: 7397533799110244753}
+  usernameText: {fileID: 299692494859179117}
+  likesText: {fileID: 6083578467750075732}
+  repliesText: {fileID: 2905386876325618440}
+  commentText: {fileID: 6897938872021364241}
 --- !u!1 &8181860621471523854
 GameObject:
   m_ObjectHideFlags: 0
@@ -752,8 +770,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -11, y: 23.8}
-  m_SizeDelta: {x: 523.3178, y: 55}
+  m_AnchoredPosition: {x: -11, y: 18.197}
+  m_SizeDelta: {x: 523.3178, y: 52.7588}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4441722059245279299
 CanvasRenderer:
@@ -865,7 +883,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2138960987029054838}
   - component: {fileID: 8657686389143508476}
-  - component: {fileID: 7783666024514247009}
   m_Layer: 0
   m_Name: CommentPanel
   m_TagString: Untagged
@@ -891,8 +908,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 133.65991, y: 5}
-  m_SizeDelta: {x: 210, y: 5}
+  m_AnchoredPosition: {x: 106.78662, y: 5}
+  m_SizeDelta: {x: 92.8634, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8657686389143508476
 CanvasRenderer:
@@ -902,36 +919,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8330245593523066934}
   m_CullTransparentMesh: 1
---- !u!114 &7783666024514247009
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8330245593523066934}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.392}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &8399858211298610914
 GameObject:
   m_ObjectHideFlags: 0
@@ -966,7 +953,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 133.65991, y: 5}
+  m_AnchoredPosition: {x: 130, y: 5}
   m_SizeDelta: {x: 210, y: 215}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &62047279947783243

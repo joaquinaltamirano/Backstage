@@ -32,8 +32,39 @@ public class ProgressionManager : MonoBehaviour
         PlayerSaveData save = SaveManager.Instance.CurrentSave;
         PerformanceResultData result = GameManager.Instance.CurrentRunResult;
 
-        save.XP += result.XPReward;
         save.Coins += result.CoinReward;
+
+        ProgressionPreview preview =
+            GetPreview(
+                save.Level,
+                save.XP,
+                result.XPReward);
+
+        bool leveledUp =
+            preview.Level > save.Level;
+
+        save.Level =
+            preview.Level;
+
+        save.XP =
+            preview.XP;
+
+        if (leveledUp)
+        {
+            LevelRewardData reward =
+                GetLevelData(
+                    preview.Level);
+
+            if (reward != null)
+            {
+                foreach (
+                    UnlockReward unlock
+                    in reward.rewards)
+                {
+                    ProcessUnlock(unlock);
+                }
+            }
+        }
 
         LevelRewardData nextLevel = GetLevelData(save.Level + 1);
 
@@ -56,6 +87,91 @@ public class ProgressionManager : MonoBehaviour
         }
 
         Debug.Log($"LEVEL UP! New Level: {save.Level}");
+    }
+
+    public ProgressionPreview GetPreview(
+    int currentLevel,
+    int currentXP,
+    int earnedXP)
+    {
+        ProgressionPreview preview =
+            new();
+
+        int level =
+            currentLevel;
+
+        int xp =
+            currentXP + earnedXP;
+
+        bool leveledUp =
+            false;
+
+        LevelRewardData nextLevel =
+            GetLevelData(level + 1);
+
+        while (
+            nextLevel != null &&
+            xp >= nextLevel.xpRequired)
+        {
+            xp -= nextLevel.xpRequired;
+
+            level++;
+
+            leveledUp = true;
+
+            nextLevel =
+                GetLevelData(level + 1);
+        }
+
+        preview.Level =
+            level;
+
+        preview.XP =
+            xp;
+
+        preview.DidLevelUp =
+            leveledUp;
+
+        preview.XPRequired =
+            nextLevel != null
+            ? nextLevel.xpRequired
+            : 0;
+
+        BadgeData previewBadge =
+    GetCurrentBadge();
+
+        for (
+    int i = currentLevel + 1;
+    i <= level;
+    i++)
+        {
+            LevelRewardData reward =
+                GetLevelData(i);
+
+            if (reward == null)
+            {
+                continue;
+            }
+
+            foreach (
+                UnlockReward unlock
+                in reward.rewards)
+            {
+                if (
+                    unlock.unlockType ==
+                    UnlockType.Badge)
+                {
+                    previewBadge =
+                        GetBadge(
+                            unlock.unlockId);
+                }
+            }
+        }
+
+        preview.PreviewBadge =
+    previewBadge;
+
+        return preview;
     }
 
     private void ProcessUnlock(UnlockReward reward)
