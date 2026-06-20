@@ -148,6 +148,7 @@ GameObject:
   - component: {fileID: 8102663619176257662}
   - component: {fileID: 5191988901518821157}
   - component: {fileID: 3157121075908791624}
+  - component: {fileID: 695257690939522004}
   m_Layer: 0
   m_Name: Stat
   m_TagString: Untagged
@@ -210,6 +211,20 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &695257690939522004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2045447798346643960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 446d66ad56f87154ebe896f562d487c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StatView
+  statNameText: {fileID: 3672941815455126858}
+  statValueText: {fileID: 6877977695768085614}
 --- !u!1 &6880362294078408202
 GameObject:
   m_ObjectHideFlags: 0

@@ -22,6 +22,8 @@ public class PlayerSaveData
     public List<string> PendingNotifications;
 
     public List<SkillSaveData> Skills;
+    public PlayerStatsData Stats;
+    public List<string> UnlockedItems;
 
     public List<string> OwnedCosmetics;
 
@@ -32,8 +34,6 @@ public class PlayerSaveData
     public string EquippedTrousers;
     public string EquippedShoes;
     public string EquippedAura;
-
-    public RoadieStats Stats;
 
     public bool MusicEnabled;
     public bool SoundEnabled;
@@ -63,8 +63,10 @@ public class PlayerSaveData
         PendingNotifications = new List<string>();
 
         Skills = new();
-
-        OwnedCosmetics = new List<string>();
+        Stats = new PlayerStatsData();
+        UnlockedItems = new();
+        
+    OwnedCosmetics = new List<string>();
 
         EquippedHairHat = "";
         EquippedCoolStuff = "";
@@ -73,8 +75,6 @@ public class PlayerSaveData
         EquippedTrousers = "";
         EquippedShoes = "";
         EquippedAura = "";
-
-        Stats = new RoadieStats();
 
         Flags = new PlayerFlags();
 

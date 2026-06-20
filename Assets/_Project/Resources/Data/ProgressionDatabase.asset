@@ -69,7 +69,7 @@ MonoBehaviour:
     badgeTitle: Just a Roadie
     badgeSprite: {fileID: 1637954016605795844, guid: 2c91e0d81c99c1b4ebb7980ffaeec433, type: 3}
     coinReward: 40
-    roadiePointsReward: 2
+    roadiePointsReward: 100
   - badgeId: badge_2
     badgeTitle: Stage Hand
     badgeSprite: {fileID: 1637954016605795844, guid: 2c91e0d81c99c1b4ebb7980ffaeec433, type: 3}

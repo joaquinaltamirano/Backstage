@@ -128,6 +128,17 @@ public class SaveManager : MonoBehaviour
             CurrentSave.Skills = new();
         }
 
+        if (CurrentSave.Stats == null)
+        {
+            CurrentSave.Stats =
+                new PlayerStatsData();
+        }
+
+        if (CurrentSave.UnlockedItems == null)
+        {
+            CurrentSave.UnlockedItems = new();
+        }
+
         if (CurrentSave.UnlockedScreens == null)
         {
             CurrentSave.UnlockedScreens = new();
@@ -141,11 +152,6 @@ public class SaveManager : MonoBehaviour
         if (CurrentSave.OwnedCosmetics == null)
         {
             CurrentSave.OwnedCosmetics = new();
-        }
-
-        if (CurrentSave.Stats == null)
-        {
-            CurrentSave.Stats = new RoadieStats();
         }
 
         if (CurrentSave.Flags == null)
