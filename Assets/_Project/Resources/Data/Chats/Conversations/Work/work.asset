@@ -20,11 +20,16 @@ MonoBehaviour:
   Blocks:
   - Type: 0
     EnemyMessages:
-    - queres laburar
+    - Muchachos! Me dan una mano esta noche?
     Image: {fileID: 0}
     Options:
-    - OptionText: si
-      PlayerBubbleText: si
+    - OptionText: Si, jefecin!
+      PlayerBubbleText: Claro que si, jefecito!
+      CoinReward: 0
+      NextBlockIndex: 1
+      OptionImage: {fileID: 0}
+    - OptionText: Esta bien...
+      PlayerBubbleText: Esta bien...
       CoinReward: 0
       NextBlockIndex: 1
       OptionImage: {fileID: 0}
@@ -33,19 +38,27 @@ MonoBehaviour:
     Events: []
   - Type: 3
     EnemyMessages:
-    - bien
+    - 'Genial. Elijan evento:'
     Image: {fileID: 0}
     Options: []
     NextBlockIndex: 2
     CanExit: 0
     Events:
-    - EventName: FUTBOL
+    - EventName: PARTIDO DE FUTBOL
       DurationMinutes: 2
-      CoinReward: 30
+      CoinReward: 20
       Difficulty: 0
+    - EventName: STAND UP
+      DurationMinutes: 5
+      CoinReward: 30
+      Difficulty: 1
+    - EventName: SHOW DE RAP
+      DurationMinutes: 8
+      CoinReward: 50
+      Difficulty: 2
   - Type: 0
     EnemyMessages:
-    - LABURA ENTONCES
+    - Me voy a dormir una siesta
     Image: {fileID: 0}
     Options: []
     NextBlockIndex: -1

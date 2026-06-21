@@ -10,37 +10,47 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dd6499ea1d0b40f4dbb0c359b97f9a15, type: 3}
-  m_Name: jesse
+  m_Name: boss_01
   m_EditorClassIdentifier: Assembly-CSharp::ConversationDefinition
-  ConversationId: jesse_intro
-  ChatId: jesse
-  UnlockLevel: 0
-  IsIntro: 1
+  ConversationId: boss_01
+  ChatId: boss
+  UnlockLevel: 3
+  IsIntro: 0
   IsRepeatable: 0
   Blocks:
   - Type: 0
     EnemyMessages:
-    - dame plata
+    - Como va todo?
     Image: {fileID: 0}
     Options:
-    - OptionText: ok
-      PlayerBubbleText: devolveme
-      CoinReward: -20
-      NextBlockIndex: 1
+    - OptionText: Bien... creo
+      PlayerBubbleText: Bien... creo
+      CoinReward: 0
+      NextBlockIndex: 2
       OptionImage: {fileID: 0}
-    - OptionText: dame vos
-      PlayerBubbleText: dame vos
-      CoinReward: 20
-      NextBlockIndex: -1
+    - OptionText: Quiero renunciar
+      PlayerBubbleText: Quiero renunciar
+      CoinReward: 0
+      NextBlockIndex: 3
       OptionImage: {fileID: 0}
-    NextBlockIndex: 1
+    NextBlockIndex: 2
     CanExit: 0
+    Events: []
   - Type: 0
     EnemyMessages:
-    - te re cabio
-    Image: {fileID: 9186376438451665332, guid: 2ef84105f9150c9448d5a81d006d423e, type: 3}
+    - Mejor asi. Hora de trabajar
+    Image: {fileID: 0}
     Options: []
     NextBlockIndex: -1
-    CanExit: 0
+    CanExit: 1
+    Events: []
+  - Type: 0
+    EnemyMessages:
+    - Me gusta tu tono. A trabajar!
+    Image: {fileID: 0}
+    Options: []
+    NextBlockIndex: -1
+    CanExit: 1
+    Events: []
   TriggerType: 0
   AppearanceWeight: 100

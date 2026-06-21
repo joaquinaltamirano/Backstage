@@ -17997,7 +17997,7 @@ MonoBehaviour:
     Flags:
       ActiveFlags: []
     Language: ES
-  resetSaveOnPlay: 0
+  resetSaveOnPlay: 1
 --- !u!1 &1138604257
 GameObject:
   m_ObjectHideFlags: 0

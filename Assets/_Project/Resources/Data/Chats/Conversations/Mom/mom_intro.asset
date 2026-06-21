@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd6499ea1d0b40f4dbb0c359b97f9a15, type: 3}
+  m_Name: mom_intro
+  m_EditorClassIdentifier: Assembly-CSharp::ConversationDefinition
+  ConversationId: mom_intro
+  ChatId: mom
+  UnlockLevel: 0
+  IsIntro: 1
+  IsRepeatable: 0
+  Blocks:
+  - Type: 0
+    EnemyMessages:
+    - Abrigate
+    Image: {fileID: 0}
+    Options:
+    - OptionText: 
+      PlayerBubbleText: 
+      CoinReward: 0
+      NextBlockIndex: 0
+      OptionImage: {fileID: 0}
+    - OptionText: 'Bueno '
+      PlayerBubbleText: Bueno, ma
+      CoinReward: 0
+      NextBlockIndex: -1
+      OptionImage: {fileID: 0}
+    NextBlockIndex: -1
+    CanExit: 0
+    Events: []
+  TriggerType: 0
+  AppearanceWeight: 100

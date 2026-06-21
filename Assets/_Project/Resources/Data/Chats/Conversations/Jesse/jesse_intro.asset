@@ -10,39 +10,52 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dd6499ea1d0b40f4dbb0c359b97f9a15, type: 3}
-  m_Name: boss
+  m_Name: jesse_intro
   m_EditorClassIdentifier: Assembly-CSharp::ConversationDefinition
-  ConversationId: boss_intro
-  ChatId: boss
+  ConversationId: jesse_intro
+  ChatId: jesse
   UnlockLevel: 0
   IsIntro: 1
   IsRepeatable: 0
   Blocks:
   - Type: 0
     EnemyMessages:
-    - Hola capo
+    - Hola! Sos el nuevo, verdad?
+    Image: {fileID: 0}
     Options:
-    - OptionText: Hola
-      PlayerBubbleText: Holi
+    - OptionText: Ese soy yo
+      PlayerBubbleText: Asi es! Ese soy yo
       CoinReward: 0
       NextBlockIndex: 1
+      OptionImage: {fileID: 0}
+    - OptionText: Eso creo
+      PlayerBubbleText: Eso creo. Quien sos vos?
+      CoinReward: 0
+      NextBlockIndex: 1
+      OptionImage: {fileID: 0}
     NextBlockIndex: 1
     CanExit: 0
+    Events: []
   - Type: 0
     EnemyMessages:
-    - Que haces
-    Options:
-    - OptionText: Nada
-      PlayerBubbleText: Nada
-      CoinReward: 0
-      NextBlockIndex: 2
+    - Soy Jesse, tambien trabajo aca...
+    Image: {fileID: 0}
+    Options: []
     NextBlockIndex: 2
     CanExit: 0
+    Events: []
   - Type: 0
     EnemyMessages:
-    - Bueno
-    Options: []
+    - Apuesto que nos llevaremos bien jeje
+    Image: {fileID: 0}
+    Options:
+    - OptionText: Esperemos...
+      PlayerBubbleText: Esperemos...
+      CoinReward: 0
+      NextBlockIndex: -1
+      OptionImage: {fileID: 0}
     NextBlockIndex: -1
-    CanExit: 1
+    CanExit: 0
+    Events: []
   TriggerType: 0
   AppearanceWeight: 100
